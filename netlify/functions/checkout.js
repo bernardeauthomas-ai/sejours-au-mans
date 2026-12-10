@@ -1,0 +1,57 @@
+// POST /api/paiement  { logement, arrivee, depart, voyageurs, nom, email, telephone, message }
+// Vérifie la disponibilité, recalcule le prix côté serveur et ouvre une session Stripe Checkout.
+import Stripe from "stripe";
+import { quote, overlaps } from "../lib/booking.js";
+import { busyRanges } from "../lib/store.js";
+
+const clip = (s, n) => String(s || "").trim().slice(0, n);
+
+export default async (req) => {
+  if (req.method !== "POST") return new Response("Méthode non autorisée", { status: 405 });
+  if (!process.env.STRIPE_SECRET_KEY) return Response.json({ error: "Paiement non configuré." }, { status: 503 });
+
+  let body;
+  try { body = await req.json(); } catch { return Response.json({ error: "Requête invalide." }, { status: 400 }); }
+
+  const nom = clip(body.nom, 100), email = clip(body.email, 200);
+  if (!nom || !/^\S+@\S+\.\S+$/.test(email)) return Response.json({ error: "Indiquez votre nom et une adresse e-mail valide." }, { status: 400 });
+
+  let q;
+  try { q = quote(body.logement, body.arrivee, body.depart, body.voyageurs); }
+  catch (e) { return Response.json({ error: e.message }, { status: 400 }); }
+
+  try {
+    if (overlaps(q.arrivee, q.depart, await busyRanges(q.slug)))
+      return Response.json({ error: "Ces dates viennent d'être réservées. Choisissez d'autres dates." }, { status: 409 });
+  } catch {
+    return Response.json({ error: "Impossible de vérifier la disponibilité pour le moment. Réessayez dans quelques minutes." }, { status: 502 });
+  }
+
+  const fr = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("fr-FR", { timeZone: "UTC" });
+  const cents = (e) => Math.round(e * 100);
+  const line = (name, amount) => ({ quantity: 1, price_data: { currency: "eur", unit_amount: cents(amount), product_data: { name } } });
+  const items = [line(`${q.nom} · ${q.nuits} nuit${q.nuits > 1 ? "s" : ""} du ${fr(q.arrivee)} au ${fr(q.depart)}`, q.hebergement)];
+  if (q.menage) items.push(line("Frais de ménage", q.menage));
+  if (q.taxe) items.push(line("Taxe de séjour", q.taxe));
+
+  const origin = process.env.URL || new URL(req.url).origin;
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
+  const session = await stripe.checkout.sessions.create({
+    mode: "payment",
+    locale: "fr",
+    customer_email: email,
+    line_items: items,
+    phone_number_collection: { enabled: true },
+    expires_at: Math.floor(Date.now() / 1000) + 30 * 60, // la demande expire après 30 min
+    metadata: {
+      logement: q.slug, arrivee: q.arrivee, depart: q.depart, voyageurs: String(q.voyageurs),
+      nom, telephone: clip(body.telephone, 40), message: clip(body.message, 450),
+    },
+    success_url: `${origin}/?session={CHECKOUT_SESSION_ID}#merci`,
+    cancel_url: `${origin}/#${q.slug}`,
+  });
+
+  return Response.json({ url: session.url });
+};
+
+export const config = { path: "/api/paiement" };

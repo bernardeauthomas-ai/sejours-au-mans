@@ -1,0 +1,244 @@
+# Page d'administration du site (Decap CMS).
+# Une seule ligne à adapter : "repo", avec votre pseudo GitHub et le nom du dépôt.
+
+backend:
+  name: github
+  repo: VOTRE-PSEUDO-GITHUB/sejours-au-mans   # ← à remplacer
+  branch: main
+  commit_messages:
+    update: "Mise à jour : {{slug}}"
+    uploadMedia: "Photo ajoutée : {{path}}"
+    deleteMedia: "Photo supprimée : {{path}}"
+
+locale: fr
+site_url: /
+display_url: /
+logo_url: ""
+
+# Photos déposées depuis l'administration
+media_folder: public/photos
+public_folder: /photos
+
+editor:
+  preview: false
+
+collections:
+  # ───────────────────────── Réglages généraux ─────────────────────────
+  - name: reglages
+    label: Réglages du site
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Textes, police et couleurs
+        file: public/content/site.json
+        fields:
+          - label: Nom du site
+            name: nomDebut
+            widget: string
+            hint: "Première partie du nom, affichée normalement (ex. « Séjours »)."
+          - label: Nom du site (fin, en couleur)
+            name: nomFin
+            widget: string
+            hint: "Seconde partie, affichée en italique et en couleur (ex. « au Mans »)."
+          - label: Grand titre de l'accueil
+            name: titre
+            widget: string
+          - label: Fin du grand titre (en couleur)
+            name: titreFin
+            widget: string
+          - label: Texte de présentation
+            name: intro
+            widget: text
+          - label: Chiffres clés
+            name: chiffres
+            widget: list
+            summary: "{{fields.valeur}} {{fields.libelle}}"
+            fields:
+              - { label: Valeur, name: valeur, widget: string }
+              - { label: Libellé, name: libelle, widget: string }
+          - label: Arguments (bandeau gris)
+            name: arguments
+            widget: list
+            summary: "{{fields.titre}}"
+            fields:
+              - { label: Titre, name: titre, widget: string }
+              - { label: Texte, name: texte, widget: text }
+          - label: E-mail de contact
+            name: emailContact
+            widget: string
+            hint: "Affiché sur le site et utilisé pour les demandes quand le paiement en ligne n'est pas activé."
+          - label: Signature du pied de page
+            name: piedDePage
+            widget: string
+          - label: Apparence
+            name: theme
+            widget: object
+            collapsed: false
+            fields:
+              - label: Police des titres
+                name: policeTitres
+                widget: select
+                options:
+                  - Instrument Serif
+                  - Playfair Display
+                  - Cormorant Garamond
+                  - DM Serif Display
+                  - Fraunces
+                  - Lora
+                  - Libre Baskerville
+                  - EB Garamond
+                  - Source Serif 4
+                  - Manrope
+                  - DM Sans
+                  - Work Sans
+                  - Montserrat
+                  - Outfit
+              - label: Police du texte
+                name: policeTexte
+                widget: select
+                options:
+                  - Manrope
+                  - Inter
+                  - DM Sans
+                  - Work Sans
+                  - Lato
+                  - Montserrat
+                  - Nunito Sans
+                  - Outfit
+                  - Source Sans 3
+                  - Lora
+                  - Source Serif 4
+              - label: Couleur d'accent
+                name: couleurAccent
+                widget: color
+                allowInput: true
+                hint: "Titres en italique, dates sélectionnées, petites étiquettes."
+              - label: Couleur du texte
+                name: couleurTexte
+                widget: color
+                allowInput: true
+              - label: Couleur de fond
+                name: couleurFond
+                widget: color
+                allowInput: true
+              - label: Couleur de fond secondaire
+                name: couleurFondSecondaire
+                widget: color
+                allowInput: true
+                hint: "Bandeau gris de l'accueil et fonds légers."
+              - label: Coins des photos et des cadres
+                name: arrondi
+                widget: select
+                options:
+                  - { label: "Carrés", value: carre }
+                  - { label: "Légèrement arrondis", value: doux }
+                  - { label: "Arrondis", value: arrondi }
+
+  # ───────────────────────── Logements ─────────────────────────
+  - name: logements
+    label: Logements et tarifs
+    editor: { preview: false }
+    files:
+      - name: logements
+        label: Logements
+        file: public/content/logements.json
+        fields:
+          - label: Réservations ouvertes sur
+            name: horizonMois
+            widget: number
+            value_type: int
+            min: 1
+            max: 24
+            hint: "Nombre de mois à l'avance où l'on peut réserver."
+          - label: Logements
+            name: logements
+            widget: list
+            summary: "{{fields.nom}}"
+            collapsed: true
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - label: Nom court (menu)
+                name: nomCourt
+                widget: string
+                required: false
+                hint: "Facultatif. Utilisé dans le menu du haut si le nom est long."
+              - label: Accroche
+                name: accroche
+                widget: string
+                hint: "Petite ligne en majuscules au-dessus du nom (ex. « Sauna & balnéo privés »)."
+              - { label: Quartier, name: quartier, widget: string }
+
+              # Tarifs
+              - label: Prix par nuit (€)
+                name: prixNuit
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+                hint: "Laissez vide pour désactiver le paiement en ligne : le site enverra alors une demande par e-mail."
+              - label: Prix des nuits du vendredi et du samedi (€)
+                name: prixWeekend
+                widget: number
+                value_type: float
+                min: 0
+                required: false
+                hint: "Facultatif. Vide = même prix que la semaine."
+              - { label: Frais de ménage (€), name: menage, widget: number, value_type: float, min: 0, default: 0 }
+              - label: Taxe de séjour (€ par voyageur et par nuit)
+                name: taxeSejour
+                widget: number
+                value_type: float
+                min: 0
+                default: 0
+              - { label: Nombre minimum de nuits, name: nuitsMin, widget: number, value_type: int, min: 1, default: 1 }
+
+              # Capacité
+              - { label: Voyageurs maximum, name: voyageurs, widget: number, value_type: int, min: 1 }
+              - { label: Chambres, name: chambres, widget: number, value_type: int, min: 0 }
+              - { label: Lits, name: lits, widget: string, hint: "Ex. « 1 lit king size »." }
+              - { label: Salles de bain, name: sdb, widget: number, value_type: int, min: 0 }
+              - { label: Surface, name: surface, widget: string, required: false, hint: "Ex. « 75 m² ». Facultatif." }
+              - { label: Note Airbnb, name: note, widget: string, required: false, hint: "Ex. « 4,95 ». Vide pour ne pas l'afficher." }
+              - { label: Nombre d'avis, name: avis, widget: number, value_type: int, required: false }
+
+              # Textes
+              - { label: Description, name: intro, widget: text }
+              - { label: Le logement, name: logement, widget: text, required: false }
+              - { label: Accès, name: acces, widget: text, required: false }
+              - label: Points forts
+                name: points
+                widget: list
+                summary: "{{fields.titre}}"
+                fields:
+                  - { label: Titre, name: titre, widget: string }
+                  - { label: Texte, name: texte, widget: string }
+              - label: Équipements
+                name: equipements
+                widget: list
+                field: { label: Équipement, name: equipement, widget: string }
+              - label: Aux alentours
+                name: distances
+                widget: list
+                summary: "{{fields.lieu}} · {{fields.distance}}"
+                fields:
+                  - { label: Lieu, name: lieu, widget: string }
+                  - { label: Distance, name: distance, widget: string }
+
+              # Photos
+              - label: Photos
+                name: photos
+                widget: list
+                hint: "La première photo est la photo principale. Faites glisser pour changer l'ordre."
+                field: { label: Photo, name: photo, widget: image, choose_url: true }
+
+              # Réglages techniques — à ne modifier que pour un nouveau logement
+              - label: Identifiant (adresse de la page)
+                name: slug
+                widget: string
+                pattern: ["^[a-z0-9-]+$", "Minuscules, chiffres et tirets uniquement"]
+                hint: "Ne pas modifier pour un logement existant : les calendriers et les réservations en dépendent."
+              - label: Variable du calendrier Airbnb
+                name: icalEnv
+                widget: string
+                pattern: ["^[A-Z0-9_]+$", "Majuscules, chiffres et _ uniquement"]
+                hint: "Nom de la variable Netlify qui contient le lien d'export du calendrier Airbnb (ex. ICAL_MAN_HATTAN)."

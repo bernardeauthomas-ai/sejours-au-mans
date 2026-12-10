@@ -1,0 +1,239 @@
+{
+  "horizonMois": 12,
+  "logements": [
+    {
+      "slug": "echappee-mancelle",
+      "nom": "L'échappée Mancelle",
+      "accroche": "Sauna & balnéo privés",
+      "quartier": "Centre-ville · parc Victor Hugo",
+      "voyageurs": 2,
+      "chambres": 1,
+      "lits": "1 lit king size",
+      "sdb": 1,
+      "surface": "75 m²",
+      "note": "5,0",
+      "avis": 38,
+      "intro": "Avec Charlotte, nous avons le plaisir de vous accueillir dans notre appartement entièrement repensé pour votre confort et votre bien-être, situé en plein cœur du Mans.\n\nNous avons transformé un ancien atelier de peinture en un espace contemporain et chaleureux, alliant charme historique et modernité. Chaque détail a été pensé pour vous offrir une expérience inoubliable, que ce soit pour un séjour romantique, une escapade entre amis ou un voyage d'affaires.",
+      "logement": "Le salon/séjour fait 45 m², la chambre 15 m² et la salle de bain 15 m².",
+      "acces": "Le logement dispose d'une place de parking privative dans un garage situé à 30 m de l'entrée de l'immeuble. Le badge d'accès vous attend sur le plan de travail de la cuisine.",
+      "points": [
+        {
+          "titre": "Sauna privé, jacuzzi et cour",
+          "texte": "Sauna et balnéo dans la salle de bain, cour privée sans vis-à-vis."
+        },
+        {
+          "titre": "Au centre du Mans",
+          "texte": "À 5 minutes à pied du parc Victor Hugo, centre-ville à 1 km."
+        },
+        {
+          "titre": "Parking privé",
+          "texte": "Place de garage à 30 m de l'immeuble."
+        }
+      ],
+      "equipements": [
+        "Sauna privé",
+        "Jacuzzi / balnéo",
+        "Baignoire",
+        "Cuisine équipée",
+        "Wifi",
+        "Espace de travail",
+        "Télévision",
+        "Lave-linge",
+        "Parking privé gratuit"
+      ],
+      "distances": [
+        {
+          "lieu": "Place de la République (centre-ville)",
+          "distance": "1 km"
+        },
+        {
+          "lieu": "Circuit des 24 Heures du Mans",
+          "distance": "5 km"
+        },
+        {
+          "lieu": "M24, Musée du Sport Automobile",
+          "distance": "5,5 km"
+        },
+        {
+          "lieu": "Antarès",
+          "distance": "6 km"
+        },
+        {
+          "lieu": "Pôle Européen du Cheval",
+          "distance": "10 km"
+        },
+        {
+          "lieu": "Alpes Mancelles",
+          "distance": "53 km"
+        }
+      ],
+      "photos": [
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/801e202c-30c4-4bc2-99bf-987a119fcfa0.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/f31da46e-2e1c-48a0-9c5a-0012a65d35b3.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/88440bce-57d4-4436-803a-53d97362db54.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/899ff53f-172d-48f3-a497-5309339913c5.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/17d46d63-fcdc-420d-afe6-d753d7939991.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/55873372-037a-4111-a85a-0f4c6ac1ee69.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/06570877-d067-4013-a716-d1963ec04dc8.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/19baed8e-a8c3-478d-8265-693a9e9f8212.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/f786d4e1-65f1-4ece-a8a6-bd9a52429f7b.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/59e0ef04-e489-4f27-bba2-6b731cca1c69.png",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/47698e10-953a-4550-8bed-30e6ae8af938.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/3f31467c-088c-4246-a725-8a49d1ccdf96.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/249532a3-43a0-4b43-89b0-27c37a80722e.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/70f42a77-b222-4a7f-b0e2-f855338e27ef.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/b22b4daf-ca6b-488b-9b68-10bcca109ffd.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/a7c0e879-94f6-4f30-b87f-269b02025d73.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/0b92785d-29c8-40fb-816f-f3eb6becf0b7.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-1676742307486269905/original/4a5fb3bc-caa5-4fe5-a31c-ee98885b4fd2.jpeg"
+      ],
+      "prixNuit": null,
+      "prixWeekend": null,
+      "menage": 0,
+      "taxeSejour": 0,
+      "nuitsMin": 1,
+      "icalEnv": "ICAL_ECHAPPEE_MANCELLE"
+    },
+    {
+      "slug": "petite-boheme",
+      "nom": "La petite bohème du vieux Mans",
+      "accroche": "T2 lumineux, vue sur la ville",
+      "quartier": "Vieux Mans · Cité Plantagenêt",
+      "voyageurs": 4,
+      "chambres": 1,
+      "lits": "2 lits",
+      "sdb": 1,
+      "surface": "",
+      "note": "4,95",
+      "avis": 353,
+      "intro": "Ce charmant et lumineux T2 au style bohème se situe tout proche du Vieux Mans (100 m). Vous pourrez ainsi vous y balader à pied et explorer ses magnifiques ruelles.\n\nC'est un logement paisible où vous disposerez d'un salon/séjour avec une cuisine tout équipée, d'une salle de bain et d'une chambre à l'étage avec vue sur la ville du Mans.",
+      "logement": "",
+      "acces": "",
+      "points": [
+        {
+          "titre": "À deux pas de la vieille ville",
+          "texte": "La Cité Plantagenêt, ses ruelles médiévales et la cathédrale à pied."
+        },
+        {
+          "titre": "Cuisine complète et arrivée autonome",
+          "texte": "Cuisine entièrement équipée, lave-linge et boîte à clé sécurisée."
+        },
+        {
+          "titre": "Vue panoramique",
+          "texte": "Chambre à l'étage avec vue sur les toits du Mans."
+        }
+      ],
+      "equipements": [
+        "Vue panoramique sur la ville",
+        "Cuisine équipée",
+        "Wifi",
+        "Télévision",
+        "Lave-linge",
+        "Sèche-cheveux",
+        "Réfrigérateur",
+        "Micro-ondes",
+        "Stationnement gratuit"
+      ],
+      "distances": [
+        {
+          "lieu": "Vieux Mans",
+          "distance": "100 m"
+        }
+      ],
+      "photos": [
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/64465d1a-1262-438e-993c-d4de3881c3f5.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/381000bb-ded2-4b21-8c17-925b6e245c62.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/8ad4fd6a-1441-40a5-b2e0-6838a2da0682.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/f57766bd-aeab-420d-aa49-c626b56ebe5f.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/cc1cf797-353c-4f25-b5ff-66789bbf0957.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/efddfd07-07a0-4318-a3e3-74e9dccb68d8.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/19acad40-6c6d-4f1d-a8d4-aa7e3630f667.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/7d1c01ab-fb49-4e58-ad8a-796130ce4504.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/d27605a1-6daa-4662-b794-8a36ac025261.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/b6018b9e-bcb0-42e5-95c2-37be268af276.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/c2f9411f-fef9-4291-bd24-2a633c624c84.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/e1acd0be-35f8-431a-8cd7-47e6cc384772.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/21665c11-62ff-48a3-b608-ff203495a93e.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/2706c6e8-d06a-4604-8573-5024eed24f27.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-841170140557886281/original/b2ecee57-4682-4c86-b356-c40cc0c36875.jpeg"
+      ],
+      "prixNuit": null,
+      "prixWeekend": null,
+      "menage": 0,
+      "taxeSejour": 0,
+      "nuitsMin": 1,
+      "icalEnv": "ICAL_PETITE_BOHEME"
+    },
+    {
+      "slug": "man-hattan",
+      "nom": "Le Man'hattan",
+      "accroche": "Duplex au style industriel",
+      "quartier": "Vieux Mans · Maison de la Reine Bérengère",
+      "voyageurs": 2,
+      "chambres": 1,
+      "lits": "1 lit",
+      "sdb": 1,
+      "surface": "",
+      "note": "4,94",
+      "avis": 223,
+      "intro": "Ce charmant T2 en duplex au style industriel moderne se situe tout proche du Vieux Mans (100 m). Vous pourrez ainsi vous y balader à pied et explorer ses magnifiques ruelles.\n\nC'est un logement paisible où vous disposerez d'un salon/séjour avec une cuisine équipée, d'une salle de bain et d'une chambre à l'étage.",
+      "logement": "",
+      "acces": "",
+      "points": [
+        {
+          "titre": "À quelques pas du Vieux Mans",
+          "texte": "Près de la Maison de la Reine Bérengère et des ruelles historiques."
+        },
+        {
+          "titre": "Duplex industriel",
+          "texte": "Cuisine équipée et wifi rapide (97 Mbit/s)."
+        },
+        {
+          "titre": "Stationnement gratuit",
+          "texte": "Places gratuites dans la rue à proximité."
+        }
+      ],
+      "equipements": [
+        "Cuisine équipée",
+        "Wifi rapide (97 Mbit/s)",
+        "Télévision",
+        "Sèche-cheveux",
+        "Réfrigérateur",
+        "Micro-ondes",
+        "Stationnement gratuit"
+      ],
+      "distances": [
+        {
+          "lieu": "Vieux Mans",
+          "distance": "100 m"
+        }
+      ],
+      "photos": [
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/7810468d-ee82-458e-a9a4-05e5f20f85ca.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/3e61d31c-0dba-46a9-b65f-84b276f7d0d6.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/813292e3-164b-4033-9371-b91535e9badf.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/c25ec7d5-110d-44c7-a1e5-d2b70a7afe47.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/17c0cdf0-81d9-4aa6-ae9b-5a87b1443cbe.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/f7dca564-8eb1-4ac5-9e6b-28d8c1b9d8dd.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/623be4a6-f9f0-44c1-ba13-22bba26d2d90.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/eadf557f-0973-4e0d-bb69-f87f6f0670c2.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/dff62906-583b-4b74-b521-1d3297d0d576.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/3fe08c77-833c-4844-8125-d569f1d3f11b.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-886233410260825167/original/dff5cc2c-d985-452e-8a62-563c7530ba7d.jpeg",
+        "https://a0.muscache.com/im/pictures/hosting/Hosting-886233410260825167/original/66f29a95-f2a5-4919-92b3-04036a1f573c.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/252afd7a-f588-49ef-bce9-667ddb09c70c.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/628b0450-e312-4e57-9cce-4576fd87d402.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/307e83f0-b698-4d77-aa85-b218aeaeeaf7.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/f45d30a1-8a01-4f93-b41c-4e6c4d1aef39.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/64bcb769-cf79-445a-a24d-4a1d4c0ae785.jpeg",
+        "https://a0.muscache.com/im/pictures/miso/Hosting-886233410260825167/original/3a0ed84c-de08-4fbe-beb6-e0c5a56a2540.jpeg"
+      ],
+      "prixNuit": null,
+      "prixWeekend": null,
+      "menage": 0,
+      "taxeSejour": 0,
+      "nuitsMin": 1,
+      "icalEnv": "ICAL_MAN_HATTAN"
+    }
+  ]
+}

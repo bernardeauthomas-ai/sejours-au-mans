@@ -1,0 +1,46 @@
+{
+  "nomDebut": "Séjours",
+  "nomFin": "au Mans",
+  "titre": "Trois adresses au cœur du",
+  "titreFin": "Mans",
+  "intro": "Charlotte et Thomas vous accueillent dans trois appartements rénovés, à deux pas du Vieux Mans et du centre-ville. Réservez directement auprès de nous, sans frais de plateforme.",
+  "chiffres": [
+    {
+      "valeur": "614",
+      "libelle": "avis voyageurs"
+    },
+    {
+      "valeur": "4,95",
+      "libelle": "note moyenne"
+    },
+    {
+      "valeur": "9 ans",
+      "libelle": "d'accueil"
+    }
+  ],
+  "arguments": [
+    {
+      "titre": "En direct",
+      "texte": "Vous échangez avec nous dès la demande. Pas d'intermédiaire, pas de frais de service ajoutés au prix."
+    },
+    {
+      "titre": "Arrivée autonome",
+      "texte": "Accès en toute autonomie, avec des instructions claires envoyées avant votre arrivée."
+    },
+    {
+      "titre": "Superhôtes",
+      "texte": "Nos trois logements figurent parmi les coups de cœur des voyageurs sur Airbnb."
+    }
+  ],
+  "emailContact": "bernardeauthomas@gmail.com",
+  "piedDePage": "Charlotte & Thomas · Le Mans",
+  "theme": {
+    "policeTitres": "Instrument Serif",
+    "policeTexte": "Manrope",
+    "couleurAccent": "#2c4f5c",
+    "couleurTexte": "#1d2326",
+    "couleurFond": "#fbfbfa",
+    "couleurFondSecondaire": "#f1f2f1",
+    "arrondi": "doux"
+  }
+}
