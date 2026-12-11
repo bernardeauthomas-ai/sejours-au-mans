@@ -3,7 +3,7 @@
 
 backend:
   name: github
-  repo: VOTRE-PSEUDO-GITHUB/sejours-au-mans   # ← à remplacer
+  repo: bernardeauthomas-ai/sejours-au-mans
   branch: main
   commit_messages:
     update: "Mise à jour : {{slug}}"
