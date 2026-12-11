@@ -93,6 +93,7 @@ collections:
                   - Work Sans
                   - Montserrat
                   - Outfit
+                  - Poppins
               - label: Police du texte
                 name: policeTexte
                 widget: select
@@ -105,6 +106,7 @@ collections:
                   - Montserrat
                   - Nunito Sans
                   - Outfit
+                  - Poppins
                   - Source Sans 3
                   - Lora
                   - Source Serif 4
