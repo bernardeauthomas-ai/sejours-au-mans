@@ -110,3 +110,4 @@ Passez ensuite aux clés `sk_live_` et au webhook live.
 - **Annulations et remboursements** : ils se font depuis Stripe, avec le bouton Rembourser. Pensez à ajouter vos conditions d'annulation et vos mentions légales avant l'ouverture.
 - **Identifiants techniques** (« Identifiant » et « Variable du calendrier Airbnb » en bas de chaque logement) : ne les modifiez pas pour un logement existant. Ils ne servent qu'à l'ajout d'un nouveau logement.
 - **Tests de la logique de réservation** : lancez `npm test`.
+ 
