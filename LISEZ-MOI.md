@@ -111,3 +111,4 @@ Passez ensuite aux clés `sk_live_` et au webhook live.
 - **Identifiants techniques** (« Identifiant » et « Variable du calendrier Airbnb » en bas de chaque logement) : ne les modifiez pas pour un logement existant. Ils ne servent qu'à l'ajout d'un nouveau logement.
 - **Tests de la logique de réservation** : lancez `npm test`.
  
+ 
