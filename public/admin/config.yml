@@ -53,6 +53,16 @@ collections:
             name: photoAccueil
             widget: image
             required: false
+          - label: Avis mis en avant sur la page d'accueil (3 ou 4, recopiés d'Airbnb)
+            name: avisVedette
+            widget: list
+            required: false
+            summary: "{{fields.auteur}} · {{fields.logement}}"
+            fields:
+              - { label: Texte de l'avis, name: texte, widget: text }
+              - { label: Prénom du voyageur, name: auteur, widget: string }
+              - { label: Logement, name: logement, widget: string }
+              - { label: Date (ex. novembre 2026), name: date, widget: string }
           - label: Chiffres clés
             name: chiffres
             widget: list

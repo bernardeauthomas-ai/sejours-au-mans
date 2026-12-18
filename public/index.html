@@ -244,6 +244,29 @@ footer .wrap{align-items:center}
 footer a:hover,.footlinks a:hover{color:#fff}
 .sig{display:flex;align-items:center;gap:14px;font:400 11px var(--body);letter-spacing:.3em;text-transform:uppercase;color:#fff}
 .sig svg{width:40px;height:34px;color:var(--sage)}
+
+/* Menu : noms des logements mis en valeur */
+nav{gap:34px}
+nav a{font-size:13px;font-weight:400;color:var(--forest);letter-spacing:.14em;position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold);transition:right .3s}
+nav a:hover{color:var(--forest)}nav a:hover::after{right:0}
+/* Chiffres clés centrés */
+.facts div,.facts div:first-child{text-align:center;padding:4px 20px}
+/* Avis voyageurs */
+.avis{padding:24px 0 104px;text-align:center}
+.avis .head{margin-bottom:44px}
+.avis h2{font-size:clamp(34px,4vw,52px)}
+.avis .kicker::after{left:50%;transform:translateX(-50%)}
+.avis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:left}
+@media (max-width:1060px){.avis-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:620px){.avis-grid{grid-template-columns:1fr}}
+.avis figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:30px 26px 26px;display:flex;flex-direction:column;gap:16px}
+.avis .q{font:400 54px/0.6 var(--display);color:var(--gold);height:22px}
+.avis blockquote{margin:0;font:italic 400 17px/1.6 var(--display);color:var(--forest);flex:1}
+.avis .st{color:var(--gold);letter-spacing:.2em;font-size:13px}
+.avis figcaption{border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.avis figcaption b{display:block;font-weight:500;color:var(--forest);font-size:14px}
+.avis .src{margin-top:28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -271,6 +294,7 @@ footer a:hover,.footlinks a:hover{color:#fff}
       <div class="section-head" id="nos-logements"><div><div class="kicker">Nos adresses</div><h2>Nos logements</h2></div><span>Le Mans · Sarthe</span></div>
       <div class="grid" id="cards"></div>
     </div>
+    <div class="wrap avis" id="avis-wrap" hidden><div class="head"><div class="kicker">Ils ont séjourné chez nous</div><h2>Les mots de nos voyageurs</h2></div><div class="avis-grid" id="h-avis"></div><p class="src" id="avis-src"></p></div>
     <div class="band"><div class="wrap"><div class="kicker">Réserver en direct</div><h2>Simple, direct, soigné.</h2><ol class="args" id="h-args"></ol></div></div>
   </section>
 
@@ -342,6 +366,10 @@ function renderHome(){
   document.getElementById("h-intro").textContent=SITE.intro;
   document.getElementById("h-facts").innerHTML=(SITE.chiffres||[]).map(c=>`<div><b>${esc(c.valeur)}</b>${esc(c.libelle)}</div>`).join("");
   document.getElementById("h-args").innerHTML=(SITE.arguments||[]).map((a,i)=>`<li><span class="n">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p></div></li>`).join("");
+  const av=(SITE.avisVedette||[]).slice(0,4);
+  if(av.length){document.getElementById("avis-wrap").hidden=false;
+    document.getElementById("h-avis").innerHTML=av.map(a=>`<figure><div class="q">“</div><blockquote>${esc(a.texte)}</blockquote><div class="st" aria-label="5 étoiles">★★★★★</div><figcaption><b>${esc(a.auteur)}</b>${esc(a.logement)}${a.date?` · ${esc(a.date)}`:""}</figcaption></figure>`).join("");
+    const ch=(SITE.chiffres||[]);document.getElementById("avis-src").textContent=`Avis vérifiés Airbnb${ch[1]?` · note moyenne ${ch[1].valeur}/5`:""}${ch[0]?` sur ${ch[0].valeur} avis`:""}`;}
   const hp=SITE.photoAccueil||(LOGEMENTS[0]&&LOGEMENTS[0].photos[0]);
   document.getElementById("hero").style.backgroundImage=`linear-gradient(90deg,color-mix(in srgb,var(--ink) 92%,transparent) 0%,color-mix(in srgb,var(--ink) 70%,transparent) 45%,color-mix(in srgb,var(--ink) 15%,transparent) 100%)${hp?`,url("${sz(hp,2400)}")`:""}`;
   document.getElementById("f-sign").textContent=SITE.piedDePage||"";

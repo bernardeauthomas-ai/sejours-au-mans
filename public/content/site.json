@@ -42,5 +42,31 @@
     "couleurFond": "#f9f6ef",
     "couleurFondSecondaire": "#efeadf",
     "arrondi": "doux"
-  }
+  },
+  "avisVedette": [
+    {
+      "texte": "Séjour très reposant. L'appartement est grand, propre et très bien équipé. Les gros plus étant la balnéo et le sauna ! Charlotte et Thomas sont quant à eux sympathiques et très réactifs.",
+      "auteur": "Anaël",
+      "logement": "L'échappée Mancelle",
+      "date": "décembre 2026"
+    },
+    {
+      "texte": "Un séjour au top du début à la fin ! Appartement parfaitement conforme à la description, très propre, calme et surtout pensé dans les moindres détails. On s'y sent tout de suite comme chez soi !",
+      "auteur": "Maëva",
+      "logement": "Le Man'hattan",
+      "date": "novembre 2026"
+    },
+    {
+      "texte": "C'était mon 3ème séjour dans ce logement à l'occasion d'un déplacement pro et j'ai déjà prévu le prochain ! Toujours impeccable !",
+      "auteur": "Julien",
+      "logement": "La petite bohème du vieux Mans",
+      "date": "novembre 2026"
+    },
+    {
+      "texte": "Véritable cocon, ultra propre, décoré avec soin, très bien équipé. On s'y sent à l'aise instantanément, même en cas de météo capricieuse. Des hôtes ultra réactifs aussi.",
+      "auteur": "Cyril",
+      "logement": "L'échappée Mancelle",
+      "date": "octobre 2026"
+    }
+  ]
 }
