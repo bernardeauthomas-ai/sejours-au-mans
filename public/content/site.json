@@ -35,12 +35,12 @@
   "emailContact": "bernardeauthomas@gmail.com",
   "piedDePage": "Charlotte & Thomas · Le Mans",
   "theme": {
-    "policeTitres": "Outfit",
-    "policeTexte": "Outfit",
-    "couleurAccent": "#2c4f5c",
-    "couleurTexte": "#1d2326",
-    "couleurFond": "#fbfbfa",
-    "couleurFondSecondaire": "#f1f2f1",
+    "policeTitres": "Lora",
+    "policeTexte": "Poppins",
+    "couleurAccent": "#5fae8a",
+    "couleurTexte": "#12302b",
+    "couleurFond": "#f9f6ef",
+    "couleurFondSecondaire": "#efeadf",
     "arrondi": "doux"
   }
 }

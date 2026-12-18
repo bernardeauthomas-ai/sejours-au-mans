@@ -173,6 +173,77 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ner{font-size:13px;color:var(--muted);margin-top:24px}
 .cgv{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)}
 .cgv input{width:auto;margin-top:3px;accent-color:var(--accent)}
+
+/* =========================================================
+   Identité Bernalieu Immo : crème, vert forêt, vert sauge, filets dorés,
+   titres Lora, texte Poppins léger, intitulés en capitales espacées.
+   ========================================================= */
+:root{--gold:#c19a56;--forest:var(--ink);--sage:var(--accent)}
+body{font-weight:300;letter-spacing:.005em}
+b,strong{font-weight:500}
+h1,h2,h3{letter-spacing:-.005em}
+.kicker,.tag{display:inline-block;font:500 11px/1.4 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--sage);padding-bottom:10px;position:relative;margin-bottom:14px}
+.kicker::after,.tag::after{content:"";position:absolute;left:0;bottom:0;width:34px;height:1px;background:var(--gold)}
+.logo{font:300 16px var(--body);letter-spacing:.3em;text-transform:uppercase}
+.logo em{font-style:normal;font-weight:600;color:var(--sage);letter-spacing:.3em}
+nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.btn{font:500 12px var(--body);letter-spacing:.14em;text-transform:uppercase;padding:14px 26px;background:var(--forest)}
+.btn:hover{background:var(--sage)}
+.btn.light{background:#fff;color:var(--forest)}.btn.light:hover{background:var(--sage);color:#fff}
+.btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}.btn.line:hover{background:#fff;color:var(--forest)}
+
+/* Accueil : grande photo voilée de vert, comme la couverture de la plaquette */
+.hero{display:block;padding:0;min-height:min(78vh,720px);background:var(--forest) center/cover no-repeat;color:#fff;position:relative}
+.hero-in{min-height:min(78vh,720px);display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:72px}
+.hero .kicker{color:color-mix(in srgb,var(--sage) 70%,#fff)}
+.hero h1{font-size:clamp(44px,6.4vw,86px);max-width:13ch;color:#fff;margin-bottom:24px}
+.hero h1 em{color:color-mix(in srgb,var(--sage) 75%,#fff);font-style:italic}
+.hero p{color:rgba(255,255,255,.82);max-width:46ch;margin:0 0 32px;font-size:17px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero-rule{width:120px;height:1px;background:var(--gold);margin:0 0 28px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:0;padding:56px 0 24px}
+.facts div{padding:4px 28px;border-left:1px solid var(--line);font-size:13px;color:var(--muted)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:300 clamp(34px,4.4vw,52px)/1.1 var(--body);color:var(--forest);margin-bottom:6px;letter-spacing:-.01em}
+@media (max-width:620px){.facts{grid-template-columns:1fr;gap:20px}.facts div{border-left:0;padding:0}}
+.section-head{align-items:flex-end;margin:56px 0 32px;border-bottom:1px solid var(--line);padding-bottom:24px}
+.section-head h2{font-size:clamp(34px,4vw,52px)}
+.section-head span{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.card .ph{border-radius:8px;aspect-ratio:4/5}
+.card h3{font-size:30px;margin-top:2px}
+.card .tag{margin-bottom:10px}
+.meta{border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.star{font-weight:500;color:var(--forest)}
+
+/* Bande « pourquoi en direct » : vert forêt, liste numérotée 01 02 03 */
+.band{background:var(--forest);color:#fff;padding:96px 0}
+.band .kicker{color:color-mix(in srgb,var(--sage) 70%,#fff)}
+.band h2{font-size:clamp(34px,4vw,52px);color:#fff;margin-bottom:40px;max-width:16ch}
+.args{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px}
+.args li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:24px 0;border-top:1px solid rgba(255,255,255,.16)}
+.args .n{font:500 12px var(--body);letter-spacing:.2em;color:var(--gold);padding-top:9px}
+.args h3{font:400 24px var(--body);color:#fff;margin:0 0 8px}
+.args p{color:rgba(255,255,255,.72);margin:0;font-size:15px}
+@media (max-width:860px){.args{grid-template-columns:1fr}}
+
+/* Fiche logement, réservation, pages */
+.title-row h1{font-size:clamp(40px,5vw,66px)}
+.mosaic{border-radius:8px}
+.prose h2,.book h3,.contact h1,.legal h1,.legal h2{font-family:var(--display)}
+.specs{font-size:14px;letter-spacing:.02em}
+.dot{background:var(--gold);width:8px;height:8px}
+.highlights b{font-weight:500}
+.book{border-color:var(--line);box-shadow:0 18px 50px -30px rgba(16,48,43,.35)}
+label,.range small{font-weight:500;letter-spacing:.16em}
+.cal-grid .d.sel,.cal-grid .d.sel:hover{background:var(--forest)!important}
+.cal-grid .d.in{background:color-mix(in srgb,var(--sage) 18%,transparent)}
+
+/* Pied de page vert forêt avec la signature */
+footer{background:var(--forest);color:rgba(255,255,255,.7);border:0;padding:48px 0}
+footer .wrap{align-items:center}
+footer a:hover,.footlinks a:hover{color:#fff}
+.sig{display:flex;align-items:center;gap:14px;font:400 11px var(--body);letter-spacing:.3em;text-transform:uppercase;color:#fff}
+.sig svg{width:40px;height:34px;color:var(--sage)}
 </style>
 </head>
 <body>
@@ -186,15 +257,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <main>
   <section class="view" id="v-accueil">
-    <div class="wrap">
-      <div class="hero">
-        <div><h1 id="h-titre"></h1></div>
-        <div><p id="h-intro"></p><div class="facts" id="h-facts"></div></div>
+    <div class="hero" id="hero">
+      <div class="wrap hero-in">
+        <div class="kicker">Locations meublées · Le Mans</div>
+        <h1 id="h-titre"></h1>
+        <div class="hero-rule"></div>
+        <p id="h-intro"></p>
+        <div class="hero-cta"><a class="btn light" href="#contact">Réserver en direct</a><button class="btn line" type="button" onclick="document.getElementById('nos-logements').scrollIntoView({behavior:'smooth'})">Voir les logements</button></div>
       </div>
-      <div class="section-head"><h2>Nos logements</h2><span>Le Mans, Sarthe</span></div>
+    </div>
+    <div class="wrap">
+      <div class="facts" id="h-facts"></div>
+      <div class="section-head" id="nos-logements"><div><div class="kicker">Nos adresses</div><h2>Nos logements</h2></div><span>Le Mans · Sarthe</span></div>
       <div class="grid" id="cards"></div>
     </div>
-    <div class="band"><div class="wrap cols" id="h-args"></div></div>
+    <div class="band"><div class="wrap"><div class="kicker">Réserver en direct</div><h2>Simple, direct, soigné.</h2><ol class="args" id="h-args"></ol></div></div>
   </section>
 
   <section class="view" id="v-logement"><div class="wrap" id="detail"></div></section>
@@ -214,6 +291,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
+    <div class="sig"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M3 38V14q0-9 9-9t9 9v24"/><path d="M9 38V16q0-6 6-6"/><path d="M21 38V12q0-9 9-9t9 9q0 0 0 0v26"/><path d="M27 38V14q0-6 6-6t6 6"/><path d="M45 38V18"/></svg><span>Séjours au Mans</span></div>
     <span>© <span id="yr"></span> <span id="f-sign"></span></span>
     <nav class="footlinks" aria-label="Informations légales"><a href="#mentions-legales">Mentions légales</a><a href="#conditions">Conditions de vente</a><a href="#confidentialite">Confidentialité</a></nav>
     <!--SEO-LIENS-->
@@ -252,7 +330,7 @@ function applyTheme(t={}){
   if(t.couleurFondSecondaire)r.setProperty("--surface",t.couleurFondSecondaire);
   const R={carre:["0px","0px"],doux:["4px","8px"],arrondi:["14px","18px"]}[t.arrondi||"doux"]||["4px","8px"];
   r.setProperty("--r-img",R[0]); r.setProperty("--r-box",R[1]);
-  const q=f=>"family="+encodeURIComponent(f).replace(/%20/g,"+")+(SERIFS.includes(f)?":ital@0;1":":wght@400;500;600");
+  const q=f=>"family="+encodeURIComponent(f).replace(/%20/g,"+")+(SERIFS.includes(f)?":ital,wght@0,400;0,500;1,400":":wght@300;400;500;600");
   document.getElementById("fonts").href=`https://fonts.googleapis.com/css2?${[...new Set([titres,texte])].map(q).join("&")}&display=swap`;
 }
 
@@ -263,7 +341,9 @@ function renderHome(){
   document.getElementById("h-titre").innerHTML=`${esc(SITE.titre)} <em>${esc(SITE.titreFin)}</em>`;
   document.getElementById("h-intro").textContent=SITE.intro;
   document.getElementById("h-facts").innerHTML=(SITE.chiffres||[]).map(c=>`<div><b>${esc(c.valeur)}</b>${esc(c.libelle)}</div>`).join("");
-  document.getElementById("h-args").innerHTML=(SITE.arguments||[]).map(a=>`<div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p></div>`).join("");
+  document.getElementById("h-args").innerHTML=(SITE.arguments||[]).map((a,i)=>`<li><span class="n">${String(i+1).padStart(2,"0")}</span><div><h3>${esc(a.titre)}</h3><p>${esc(a.texte)}</p></div></li>`).join("");
+  const hp=SITE.photoAccueil||(LOGEMENTS[0]&&LOGEMENTS[0].photos[0]);
+  document.getElementById("hero").style.backgroundImage=`linear-gradient(90deg,color-mix(in srgb,var(--ink) 92%,transparent) 0%,color-mix(in srgb,var(--ink) 70%,transparent) 45%,color-mix(in srgb,var(--ink) 15%,transparent) 100%)${hp?`,url("${sz(hp,2400)}")`:""}`;
   document.getElementById("f-sign").textContent=SITE.piedDePage||"";
   document.getElementById("yr").textContent=new Date().getFullYear();
   const mt=document.getElementById("mailtxt");mt.textContent=CONTACT_EMAIL;mt.href="mailto:"+CONTACT_EMAIL;

@@ -49,6 +49,10 @@ collections:
           - label: Texte de présentation
             name: intro
             widget: text
+          - label: Grande photo de la page d'accueil (facultatif — sinon la 1re photo du 1er logement)
+            name: photoAccueil
+            widget: image
+            required: false
           - label: Chiffres clés
             name: chiffres
             widget: list
