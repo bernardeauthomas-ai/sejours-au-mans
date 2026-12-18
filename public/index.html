@@ -409,7 +409,8 @@ function wireForm(){
     $("r-in").textContent=st.a!=null?frd(diso(st.a)):"Choisir";
     $("r-out").textContent=st.d!=null?frd(diso(st.d)):(st.a!=null?"Choisir":"—");
     const q=quote(),t=st.tarifs,go=$("bk-go");
-    $("bk-from").innerHTML=t&&t.prixNuit?`<b>${eur(t.prixNuit)}</b> / nuit`:"";
+    const pmin=t?Math.min(...[t.prixNuit,t.prixWeekend].filter(v=>v>0)):0;
+    $("bk-from").innerHTML=pmin>0&&isFinite(pmin)?`à partir de <b>${eur(pmin)}</b> / nuit`:"";
     $("bk-price").innerHTML=q?`<div><span>${eur(Math.round(q.h/q.nuits*100)/100)} × ${q.nuits} nuit${q.nuits>1?"s":""}</span><span>${eur(q.h)}</span></div>${q.menage?`<div><span>Ménage</span><span>${eur(q.menage)}</span></div>`:""}${q.taxe?`<div><span>Taxe de séjour (${q.ad} adulte${q.ad>1?"s":""})</span><span>${eur(q.taxe)}</span></div>`:""}<div class="tot"><span>Total</span><span>${eur(q.total)}</span></div>`:"";
     const ready=st.a!=null&&st.d!=null;
     go.disabled=!ready;
