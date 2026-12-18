@@ -271,13 +271,13 @@ nav a:hover{color:var(--forest)}nav a:hover::after{right:0}
 /* Noms des logements visibles d'emblée */
 nav{counter-reset:lg}
 nav a{color:var(--sage);font-weight:500;counter-increment:lg}
-nav a::before{content:"0" counter(lg);color:var(--gold);font-size:10px;letter-spacing:.12em;margin-right:8px;vertical-align:1px}
+nav a{display:inline-flex;align-items:center}
+nav a::before{content:counter(lg);display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:11px;letter-spacing:0;margin-right:10px;font-weight:500}
 nav a:hover{color:var(--forest)}
 .card .ph{position:relative}
 .card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,var(--forest) 88%,transparent) 100%);pointer-events:none}
 .card .ov{position:absolute;left:26px;right:26px;bottom:24px;z-index:1;color:#fff}
-.card .ov .num{font:300 13px var(--body);letter-spacing:.24em;color:color-mix(in srgb,var(--sage) 70%,#fff);display:block;margin-bottom:8px}
-.card .ov .num::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin-top:8px}
+.card .ov .num{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--gold);border-radius:50%;font:500 14px var(--body);color:#fff;margin-bottom:12px;background:color-mix(in srgb,var(--forest) 35%,transparent)}
 .card .ov h3{font-size:clamp(30px,2.6vw,38px);color:#fff;line-height:1.05;margin:0}
 .card>div:not(.ph):not(.meta) h3{display:none}
 </style>
@@ -390,7 +390,7 @@ function renderHome(){
   const mt=document.getElementById("mailtxt");mt.textContent=CONTACT_EMAIL;mt.href="mailto:"+CONTACT_EMAIL;
   document.getElementById("cards").innerHTML=LOGEMENTS.map(l=>`
     <a class="card" href="#${l.slug}">
-      <div class="ph">${l.photos[0]?`<img src="${esc(sz(l.photos[0],900))}" alt="${esc(l.nom)}" loading="lazy">`:""}<div class="ov"><span class="num">N.${LOGEMENTS.indexOf(l)+1}</span><h3>${esc(l.nom)}</h3></div></div>
+      <div class="ph">${l.photos[0]?`<img src="${esc(sz(l.photos[0],900))}" alt="${esc(l.nom)}" loading="lazy">`:""}<div class="ov"><span class="num">${LOGEMENTS.indexOf(l)+1}</span><h3>${esc(l.nom)}</h3></div></div>
       <div><div class="tag">${esc(l.accroche)}</div><h3>${esc(l.nom)}</h3></div>
       <div class="meta"><span>${l.voyageurs} voyageurs · ${l.chambres} chambre${l.chambres>1?"s":""}</span>${l.note?`<span><span class="star">★ ${esc(l.note)}</span> (${esc(l.avis)})</span>`:""}</div>
     </a>`).join("");
