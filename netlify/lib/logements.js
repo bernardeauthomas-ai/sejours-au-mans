@@ -15,7 +15,6 @@ export const LOGEMENTS = Object.fromEntries(
       prixNuit: num(l.prixNuit),
       prixWeekend: num(l.prixWeekend),
       menage: num(l.menage) || 0,
-      taxeSejour: num(l.taxeSejour) || 0,
       nuitsMin: num(l.nuitsMin) || 1,
       icalEnv: l.icalEnv,
     },
@@ -23,3 +22,12 @@ export const LOGEMENTS = Object.fromEntries(
 );
 
 export const HORIZON_MOIS = Number(data.horizonMois) || 12;
+
+// Taxe de séjour des logements non classés (Le Mans Métropole) :
+// taux % du prix de la nuit par personne, plafonné, + part du Département. Mineurs exonérés.
+const t = data.taxeSejour || {};
+export const TAXE = {
+  taux: num(t.taux) ?? 2.5,
+  plafond: num(t.plafond) ?? 4,
+  additionnelle: num(t.additionnelle) ?? 10,
+};

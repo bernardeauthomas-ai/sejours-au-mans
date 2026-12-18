@@ -273,8 +273,9 @@ function bookForm(sel,choix){
     <div class="cal" id="cal" aria-live="polite"></div>
     <div class="range"><div><small>Arrivée</small><b id="r-in">Choisir</b></div><div><small>Départ</small><b id="r-out">—</b></div></div>
     <div class="fields">
-      <div><label for="f-g">Voyageurs</label><select id="f-g"></select></div>
-      <div><label for="f-tel">Téléphone</label><input type="tel" id="f-tel" autocomplete="tel"></div>
+      <div><label for="f-ad">Adultes</label><select id="f-ad"></select></div>
+      <div><label for="f-en">Enfants (−18 ans)</label><select id="f-en"></select></div>
+      <div class="full"><label for="f-tel">Téléphone</label><input type="tel" id="f-tel" autocomplete="tel"></div>
       <div class="full"><label for="f-nom">Nom</label><input type="text" id="f-nom" autocomplete="name" required></div>
       <div class="full"><label for="f-mail">E-mail</label><input type="email" id="f-mail" autocomplete="email" required></div>
       <div class="full"><label for="f-msg">Message (facultatif)</label><textarea id="f-msg" placeholder="Heure d'arrivée, motif du séjour…"></textarea></div>
@@ -295,18 +296,21 @@ function wireForm(){
   const freeBetween=(a,d)=>{for(let n=a;n<d;n++)if(isBusy(n))return false;return true};
   const maxN=()=>{const h=new Date();h.setMonth(h.getMonth()+(st.tarifs?.horizonMois||12));return dnum(h.toLocaleDateString("en-CA"))};
   const nightly=n=>{const t=st.tarifs,w=new Date(n*DAY).getUTCDay();return (w===5||w===6)&&t.prixWeekend?t.prixWeekend:t.prixNuit};
+  // Taxe de séjour (logement non classé) : prix de la nuit ÷ voyageurs × taux, plafonné, + part du Département, × adultes.
+  const taxeNuit=(prix,ad,en,x)=>Math.min(prix/(ad+en)*x.taux/100,x.plafond)*(1+x.additionnelle/100)*ad;
   function quote(){
     const t=st.tarifs;if(!t||!t.paiement||st.a==null||st.d==null)return null;
-    let h=0;for(let n=st.a;n<st.d;n++)h+=nightly(n);
-    const nuits=st.d-st.a,v=+$("f-g").value,taxe=Math.round((t.taxeSejour||0)*v*nuits*100)/100;
-    return {nuits,h,menage:t.menage||0,taxe,total:Math.round((h+(t.menage||0)+taxe)*100)/100};
+    const ad=+$("f-ad").value,en=+$("f-en").value,x=t.taxe||{taux:0,plafond:0,additionnelle:0};
+    let h=0,tx=0;for(let n=st.a;n<st.d;n++){const p=nightly(n);h+=p;tx+=taxeNuit(p,ad,en,x)}
+    const nuits=st.d-st.a,taxe=Math.round(tx*100)/100;
+    return {nuits,h,menage:t.menage||0,taxe,ad,total:Math.round((h+(t.menage||0)+taxe)*100)/100};
   }
   function paint(){
     $("r-in").textContent=st.a!=null?frd(diso(st.a)):"Choisir";
     $("r-out").textContent=st.d!=null?frd(diso(st.d)):(st.a!=null?"Choisir":"—");
     const q=quote(),t=st.tarifs,go=$("bk-go");
     $("bk-from").innerHTML=t&&t.prixNuit?`<b>${eur(t.prixNuit)}</b> / nuit`:"";
-    $("bk-price").innerHTML=q?`<div><span>${eur(Math.round(q.h/q.nuits*100)/100)} × ${q.nuits} nuit${q.nuits>1?"s":""}</span><span>${eur(q.h)}</span></div>${q.menage?`<div><span>Ménage</span><span>${eur(q.menage)}</span></div>`:""}${q.taxe?`<div><span>Taxe de séjour</span><span>${eur(q.taxe)}</span></div>`:""}<div class="tot"><span>Total</span><span>${eur(q.total)}</span></div>`:"";
+    $("bk-price").innerHTML=q?`<div><span>${eur(Math.round(q.h/q.nuits*100)/100)} × ${q.nuits} nuit${q.nuits>1?"s":""}</span><span>${eur(q.h)}</span></div>${q.menage?`<div><span>Ménage</span><span>${eur(q.menage)}</span></div>`:""}${q.taxe?`<div><span>Taxe de séjour (${q.ad} adulte${q.ad>1?"s":""})</span><span>${eur(q.taxe)}</span></div>`:""}<div class="tot"><span>Total</span><span>${eur(q.total)}</span></div>`:"";
     const ready=st.a!=null&&st.d!=null;
     go.disabled=!ready;
     go.textContent=!ready?"Choisissez vos dates":(t&&t.paiement?`Payer ${q?eur(q.total):""} et réserver`:"Envoyer la demande");
@@ -339,7 +343,7 @@ function wireForm(){
   }
   async function load(){
     const l=LOGEMENTS.find(x=>x.slug===st.slug);
-    $("f-g").innerHTML=Array.from({length:l.voyageurs},(_,k)=>`<option>${k+1}</option>`).join("");$("f-g").value=Math.min(2,l.voyageurs);
+    $("f-ad").innerHTML=Array.from({length:l.voyageurs},(_,k)=>`<option>${k+1}</option>`).join("");$("f-ad").value=Math.min(2,l.voyageurs);fillEnfants();
     st.a=st.d=null;st.month=new Date().getFullYear()*12+new Date().getMonth();st.busy=[];st.tarifs=null;
     $("bk-sub").textContent="Chargement des disponibilités…";paint();
     try{
@@ -353,13 +357,16 @@ function wireForm(){
     paint();
   }
   $("f-log").onchange=e=>{st.slug=e.target.value;load()};
-  $("f-g").onchange=paint;
+  function fillEnfants(){const l=LOGEMENTS.find(x=>x.slug===st.slug),max=l.voyageurs-(+$("f-ad").value),cur=Math.min(+$("f-en").value||0,max);
+    $("f-en").innerHTML=Array.from({length:max+1},(_,k)=>`<option>${k}</option>`).join("");$("f-en").value=cur}
+  $("f-ad").onchange=()=>{fillEnfants();paint()};
+  $("f-en").onchange=paint;
   f.onsubmit=async e=>{e.preventDefault();msg("");
     const nom=$("f-nom").value.trim(),mail=$("f-mail").value.trim();
     if(st.a==null||st.d==null)return msg("Choisissez vos dates d'arrivée et de départ dans le calendrier.");
     if(!nom||!/^\S+@\S+\.\S+$/.test(mail))return msg("Indiquez votre nom et une adresse e-mail valide.");
     const l=LOGEMENTS.find(x=>x.slug===st.slug);
-    const data={logement:st.slug,arrivee:diso(st.a),depart:diso(st.d),voyageurs:+$("f-g").value,nom,email:mail,telephone:$("f-tel").value,message:$("f-msg").value};
+    const data={logement:st.slug,arrivee:diso(st.a),depart:diso(st.d),adultes:+$("f-ad").value,enfants:+$("f-en").value,nom,email:mail,telephone:$("f-tel").value,message:$("f-msg").value};
     if(st.tarifs&&st.tarifs.paiement){
       const go=$("bk-go");go.disabled=true;go.textContent="Redirection vers le paiement…";
       try{const r=await fetch("/api/paiement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
@@ -367,7 +374,7 @@ function wireForm(){
       }catch(err){msg(err.message+" Si le problème persiste, écrivez-nous à "+CONTACT_EMAIL+".");paint();if(/réservées/.test(err.message))load()}
       return;
     }
-    const body=`Bonjour,\n\nJe souhaite réserver « ${l.nom} ».\n\nArrivée : ${frd(data.arrivee)}\nDépart : ${frd(data.depart)}\nNuits : ${st.d-st.a}\nVoyageurs : ${data.voyageurs}\n\nNom : ${nom}\nE-mail : ${mail}\nTéléphone : ${data.telephone}\n\n${data.message}`;
+    const body=`Bonjour,\n\nJe souhaite réserver « ${l.nom} ».\n\nArrivée : ${frd(data.arrivee)}\nDépart : ${frd(data.depart)}\nNuits : ${st.d-st.a}\nAdultes : ${data.adultes}\nEnfants (−18 ans) : ${data.enfants}\n\nNom : ${nom}\nE-mail : ${mail}\nTéléphone : ${data.telephone}\n\n${data.message}`;
     location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Demande de réservation · "+l.nom)}&body=${encodeURIComponent(body)}`;
     msg("Votre messagerie s'ouvre avec la demande pré-remplie. Si rien ne s'ouvre, écrivez-nous à "+CONTACT_EMAIL+".");
   };

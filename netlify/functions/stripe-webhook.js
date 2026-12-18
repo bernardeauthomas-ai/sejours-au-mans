@@ -19,7 +19,8 @@ export default async (req) => {
       const m = s.metadata || {};
       await saveBooking({
         id: s.id, slug: m.logement, arrivee: m.arrivee, depart: m.depart,
-        voyageurs: Number(m.voyageurs), nom: m.nom,
+        voyageurs: Number(m.voyageurs), adultes: Number(m.adultes || m.voyageurs), enfants: Number(m.enfants || 0),
+        taxeSejour: Number(m.taxeSejour || 0), nom: m.nom,
         email: s.customer_details?.email || s.customer_email,
         telephone: s.customer_details?.phone || m.telephone,
         message: m.message, montant: s.amount_total / 100,

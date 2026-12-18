@@ -1,4 +1,4 @@
-// POST /api/paiement  { logement, arrivee, depart, voyageurs, nom, email, telephone, message }
+// POST /api/paiement  { logement, arrivee, depart, adultes, enfants, nom, email, telephone, message }
 // Vérifie la disponibilité, recalcule le prix côté serveur et ouvre une session Stripe Checkout.
 import Stripe from "stripe";
 import { quote, overlaps } from "../lib/booking.js";
@@ -17,7 +17,7 @@ export default async (req) => {
   if (!nom || !/^\S+@\S+\.\S+$/.test(email)) return Response.json({ error: "Indiquez votre nom et une adresse e-mail valide." }, { status: 400 });
 
   let q;
-  try { q = quote(body.logement, body.arrivee, body.depart, body.voyageurs); }
+  try { q = quote(body.logement, body.arrivee, body.depart, body.adultes ?? body.voyageurs, body.enfants ?? 0); }
   catch (e) { return Response.json({ error: e.message }, { status: 400 }); }
 
   try {
@@ -32,7 +32,7 @@ export default async (req) => {
   const line = (name, amount) => ({ quantity: 1, price_data: { currency: "eur", unit_amount: cents(amount), product_data: { name } } });
   const items = [line(`${q.nom} · ${q.nuits} nuit${q.nuits > 1 ? "s" : ""} du ${fr(q.arrivee)} au ${fr(q.depart)}`, q.hebergement)];
   if (q.menage) items.push(line("Frais de ménage", q.menage));
-  if (q.taxe) items.push(line("Taxe de séjour", q.taxe));
+  if (q.taxe) items.push(line(`Taxe de séjour (${q.adultes} adulte${q.adultes > 1 ? "s" : ""})`, q.taxe));
 
   const origin = process.env.URL || new URL(req.url).origin;
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -45,6 +45,7 @@ export default async (req) => {
     expires_at: Math.floor(Date.now() / 1000) + 30 * 60, // la demande expire après 30 min
     metadata: {
       logement: q.slug, arrivee: q.arrivee, depart: q.depart, voyageurs: String(q.voyageurs),
+      adultes: String(q.adultes), enfants: String(q.enfants), taxeSejour: String(q.taxe),
       nom, telephone: clip(body.telephone, 40), message: clip(body.message, 450),
     },
     success_url: `${origin}/?session={CHECKOUT_SESSION_ID}#merci`,

@@ -152,6 +152,15 @@ collections:
             min: 1
             max: 24
             hint: "Nombre de mois à l'avance où l'on peut réserver."
+          - label: Taxe de séjour (logements non classés)
+            name: taxeSejour
+            widget: object
+            collapsed: true
+            hint: "Calculée à chaque réservation : prix de la nuit ÷ nombre de voyageurs × taux, plafonnée, plus la part du Département. Les mineurs ne paient pas."
+            fields:
+              - { label: "Taux (% du prix de la nuit par personne)", name: taux, widget: number, value_type: float, min: 0, max: 5, default: 2.5 }
+              - { label: "Plafond par personne et par nuit (€)", name: plafond, widget: number, value_type: float, min: 0, default: 4 }
+              - { label: "Taxe additionnelle du Département (%)", name: additionnelle, widget: number, value_type: float, min: 0, default: 10 }
           - label: Logements
             name: logements
             widget: list
@@ -186,12 +195,6 @@ collections:
                 required: false
                 hint: "Facultatif. Vide = même prix que la semaine."
               - { label: Frais de ménage (€), name: menage, widget: number, value_type: float, min: 0, default: 0 }
-              - label: Taxe de séjour (€ par voyageur et par nuit)
-                name: taxeSejour
-                widget: number
-                value_type: float
-                min: 0
-                default: 0
               - { label: Nombre minimum de nuits, name: nuitsMin, widget: number, value_type: int, min: 1, default: 1 }
 
               # Capacité
