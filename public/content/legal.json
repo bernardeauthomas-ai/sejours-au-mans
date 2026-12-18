@@ -1,0 +1,35 @@
+{
+  "miseAJour": "18 décembre 2026",
+  "exploitant": {
+    "raisonSociale": "Bernalieu Immo",
+    "forme": "SAS",
+    "capital": "1 000 €",
+    "rcs": "RCS Le Mans 893 359 455",
+    "siege": "55 rue Lionel Royer, 72000 Le Mans",
+    "tva": "",
+    "representants": "Thomas Bernardeau et Charlotte Tricotel Dauberlieu",
+    "directeurPublication": "Thomas Bernardeau",
+    "email": "bernardeauthomas@gmail.com",
+    "telephone": "06 42 37 10 78"
+  },
+  "hebergeur": {
+    "nom": "Netlify, Inc.",
+    "adresse": "101 2nd Street, San Francisco, CA 94105, États-Unis",
+    "site": "https://www.netlify.com"
+  },
+  "mediateur": {
+    "nom": "",
+    "site": "",
+    "adresse": ""
+  },
+  "sejour": {
+    "arrivee": "",
+    "depart": "",
+    "reglement": "Les logements sont non-fumeurs. Les fêtes et événements ne sont pas autorisés. Le nombre d'occupants ne peut pas dépasser la capacité indiquée pour le logement. Le voyageur s'engage à respecter la tranquillité du voisinage et à rendre le logement dans l'état où il l'a trouvé."
+  },
+  "annulation": {
+    "complet": 7,
+    "partielJours": 2,
+    "partielPourcent": 50
+  }
+}

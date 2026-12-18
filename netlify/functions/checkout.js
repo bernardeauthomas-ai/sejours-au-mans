@@ -16,6 +16,8 @@ export default async (req) => {
   const nom = clip(body.nom, 100), email = clip(body.email, 200);
   if (!nom || !/^\S+@\S+\.\S+$/.test(email)) return Response.json({ error: "Indiquez votre nom et une adresse e-mail valide." }, { status: 400 });
 
+  if (body.cgv !== true) return Response.json({ error: "Acceptez les conditions de vente avant de réserver." }, { status: 400 });
+
   let q;
   try { q = quote(body.logement, body.arrivee, body.depart, body.adultes ?? body.voyageurs, body.enfants ?? 0); }
   catch (e) { return Response.json({ error: e.message }, { status: 400 }); }
@@ -46,6 +48,7 @@ export default async (req) => {
     metadata: {
       logement: q.slug, arrivee: q.arrivee, depart: q.depart, voyageurs: String(q.voyageurs),
       adultes: String(q.adultes), enfants: String(q.enfants), taxeSejour: String(q.taxe),
+      cgvAcceptees: new Date().toISOString(),
       nom, telephone: clip(body.telephone, 40), message: clip(body.message, 450),
     },
     success_url: `${origin}/?session={CHECKOUT_SESSION_ID}#merci`,

@@ -136,6 +136,65 @@ collections:
                   - { label: "Légèrement arrondis", value: doux }
                   - { label: "Arrondis", value: arrondi }
 
+  # ───────────────────────── Informations légales ─────────────────────────
+  - name: legal
+    label: Informations légales
+    editor: { preview: false }
+    files:
+      - name: legal
+        label: Mentions légales, conditions de vente, confidentialité
+        file: public/content/legal.json
+        fields:
+          - { label: Date de mise à jour affichée, name: miseAJour, widget: string, hint: "Ex. « 18 décembre 2026 ». À changer à chaque modification des conditions." }
+          - label: Exploitant (la société qui loue et encaisse)
+            name: exploitant
+            widget: object
+            collapsed: false
+            fields:
+              - { label: Raison sociale, name: raisonSociale, widget: string }
+              - { label: Forme juridique, name: forme, widget: string }
+              - { label: Capital social, name: capital, widget: string, required: false }
+              - { label: Immatriculation (RCS + n°), name: rcs, widget: string }
+              - { label: Siège social, name: siege, widget: string }
+              - { label: N° de TVA intracommunautaire, name: tva, widget: string, required: false }
+              - { label: Représentée par, name: representants, widget: string }
+              - { label: Directeur de la publication, name: directeurPublication, widget: string }
+              - { label: E-mail de contact, name: email, widget: string }
+              - { label: Téléphone, name: telephone, widget: string, required: false, hint: "Obligatoire dans les mentions légales d'une société. Une ligne professionnelle est conseillée." }
+          - label: Hébergeur du site
+            name: hebergeur
+            widget: object
+            collapsed: true
+            fields:
+              - { label: Nom, name: nom, widget: string }
+              - { label: Adresse, name: adresse, widget: string }
+              - { label: Site, name: site, widget: string }
+          - label: Médiateur de la consommation
+            name: mediateur
+            widget: object
+            collapsed: false
+            hint: "Obligatoire pour vendre à des particuliers. Renseignez le médiateur auquel la société adhère."
+            fields:
+              - { label: Nom, name: nom, widget: string, required: false }
+              - { label: Adresse, name: adresse, widget: string, required: false }
+              - { label: Site internet, name: site, widget: string, required: false }
+          - label: Séjour
+            name: sejour
+            widget: object
+            collapsed: false
+            fields:
+              - { label: "Arrivée à partir de (ex. 16 h)", name: arrivee, widget: string, required: false }
+              - { label: "Départ avant (ex. 11 h)", name: depart, widget: string, required: false }
+              - { label: Règlement intérieur, name: reglement, widget: text }
+          - label: Politique d'annulation
+            name: annulation
+            widget: object
+            collapsed: false
+            fields:
+              - { label: "Remboursement intégral jusqu'à (jours avant l'arrivée)", name: complet, widget: number, value_type: int, min: 0 }
+              - { label: "Remboursement partiel jusqu'à (jours avant l'arrivée)", name: partielJours, widget: number, value_type: int, min: 0 }
+              - { label: "Part remboursée dans ce cas (%)", name: partielPourcent, widget: number, value_type: int, min: 0, max: 100 }
+
   # ───────────────────────── Logements ─────────────────────────
   - name: logements
     label: Logements et tarifs
@@ -203,6 +262,7 @@ collections:
               - { label: Lits, name: lits, widget: string, hint: "Ex. « 1 lit king size »." }
               - { label: Salles de bain, name: sdb, widget: number, value_type: int, min: 0 }
               - { label: Surface, name: surface, widget: string, required: false, hint: "Ex. « 75 m² ». Facultatif." }
+              - { label: N° d'enregistrement (meublé de tourisme), name: numeroEnregistrement, widget: string, required: false, hint: "Obligatoire sur les annonces. Affiché sur la page du logement et dans les conditions de vente." }
               - { label: Note Airbnb, name: note, widget: string, required: false, hint: "Ex. « 4,95 ». Vide pour ne pas l'afficher." }
               - { label: Nombre d'avis, name: avis, widget: number, value_type: int, required: false }
 
