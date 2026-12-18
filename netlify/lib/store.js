@@ -8,7 +8,8 @@ const store = () => getStore({ name: "reservations", consistency: "strong" });
 export async function listBookings(slug) {
   const { blobs } = await store().list({ prefix: slug + "/" });
   const all = await Promise.all(blobs.map((b) => store().get(b.key, { type: "json" })));
-  return all.filter(Boolean);
+  const live = String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
+  return all.filter((b) => b && !(live && String(b.id).startsWith("cs_test_")));
 }
 
 export async function saveBooking(booking) {
