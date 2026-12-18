@@ -57,7 +57,8 @@ nav a:hover{color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-bottom:96px}
 @media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:620px){.grid{grid-template-columns:1fr}}
-.card{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:14px;height:100%}
+.card .meta{margin-top:auto}
 .card .ph{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-img);background:var(--surface)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .card:hover img{transform:scale(1.03)}
@@ -157,6 +158,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .lb .c{bottom:16px;left:50%;transform:translateX(-50%);color:#bbb}
 .view{display:none}.view.on{display:block}
 .err{padding:120px 24px;text-align:center;color:var(--muted)}
+.legal{max-width:760px;padding:48px 24px 96px}
+.legal h1{font-size:clamp(36px,4.6vw,56px);margin-bottom:8px}
+.legal .maj{color:var(--muted);font-size:14px;margin:0 0 32px}
+.legal h2{font-size:26px;margin:36px 0 10px}
+.legal p,.legal li{max-width:68ch}
+.legal ul{padding-left:20px}
+.legal dl{display:grid;grid-template-columns:200px 1fr;gap:6px 16px;margin:0}
+.legal dt{color:var(--muted)}.legal dd{margin:0}
+@media (max-width:560px){.legal dl{grid-template-columns:1fr}.legal dd{margin-bottom:8px}}
+.footlinks{display:flex;gap:20px;flex-wrap:wrap}
+.footlinks a{text-decoration:none}.footlinks a:hover{color:var(--ink)}
+.ner{font-size:13px;color:var(--muted);margin-top:24px}
+.cgv{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.5;text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink)}
+.cgv input{width:auto;margin-top:3px;accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -182,6 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </section>
 
   <section class="view" id="v-logement"><div class="wrap" id="detail"></div></section>
+  <section class="view" id="v-legal"><div class="wrap legal" id="legal-box"></div></section>
   <section class="view" id="v-merci"><div class="wrap merci" id="merci-box"></div></section>
   <section class="view" id="v-contact">
     <div class="wrap contact">
@@ -198,7 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> <span id="f-sign"></span></span>
-    <span>Réservation en direct, sans commission</span>
+    <nav class="footlinks" aria-label="Informations légales"><a href="#mentions-legales">Mentions légales</a><a href="#conditions">Conditions de vente</a><a href="#confidentialite">Confidentialité</a></nav>
   </div>
 </footer>
 
@@ -213,7 +229,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 /* Tout le contenu (textes, photos, tarifs, police, couleurs) se modifie depuis /admin.
    Il est lu ici dans content/site.json et content/logements.json. */
-let SITE, LOGEMENTS, CONTACT_EMAIL;
+let SITE, LOGEMENTS, CONTACT_EMAIL, LEGAL;
 
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Photos Airbnb : on demande la bonne taille ; photos déposées via /admin : servies telles quelles.
@@ -280,6 +296,7 @@ function bookForm(sel,choix){
       <div class="full"><label for="f-mail">E-mail</label><input type="email" id="f-mail" autocomplete="email" required></div>
       <div class="full"><label for="f-msg">Message (facultatif)</label><textarea id="f-msg" placeholder="Heure d'arrivée, motif du séjour…"></textarea></div>
     </div>
+    <label class="cgv" for="f-cgv"><input type="checkbox" id="f-cgv"> <span>J'ai lu et j'accepte les <a href="#conditions" target="_blank" rel="noopener">conditions de vente</a>, dont la politique d'annulation.</span></label>
     <div class="price" id="bk-price"></div>
     <button class="btn" type="submit" id="bk-go">Choisissez vos dates</button>
     <div class="msg" id="f-ok" role="status"></div>
@@ -365,8 +382,9 @@ function wireForm(){
     const nom=$("f-nom").value.trim(),mail=$("f-mail").value.trim();
     if(st.a==null||st.d==null)return msg("Choisissez vos dates d'arrivée et de départ dans le calendrier.");
     if(!nom||!/^\S+@\S+\.\S+$/.test(mail))return msg("Indiquez votre nom et une adresse e-mail valide.");
+    if(!$("f-cgv").checked)return msg("Cochez la case pour accepter les conditions de vente avant de réserver.");
     const l=LOGEMENTS.find(x=>x.slug===st.slug);
-    const data={logement:st.slug,arrivee:diso(st.a),depart:diso(st.d),adultes:+$("f-ad").value,enfants:+$("f-en").value,nom,email:mail,telephone:$("f-tel").value,message:$("f-msg").value};
+    const data={logement:st.slug,arrivee:diso(st.a),depart:diso(st.d),adultes:+$("f-ad").value,enfants:+$("f-en").value,nom,email:mail,telephone:$("f-tel").value,message:$("f-msg").value,cgv:true};
     if(st.tarifs&&st.tarifs.paiement){
       const go=$("bk-go");go.disabled=true;go.textContent="Redirection vers le paiement…";
       try{const r=await fetch("/api/paiement",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
@@ -405,6 +423,7 @@ function renderDetail(l){
           ${l.acces?`<h2>Accès</h2><p>${esc(l.acces)}</p>`:""}
           ${(l.equipements||[]).length?`<h2>Équipements</h2><ul class="amen">${l.equipements.map(e=>`<li>${esc(e)}</li>`).join("")}</ul>`:""}
           ${(l.distances||[]).length?`<h2>Aux alentours</h2><ul class="dist">${l.distances.map(d=>`<li><span>${esc(d.lieu)}</span><span>${esc(d.distance)}</span></li>`).join("")}</ul>`:""}
+          ${l.numeroEnregistrement?`<p class="ner">Meublé de tourisme · N° d'enregistrement : ${esc(l.numeroEnregistrement)}</p>`:""}
         </div>
       </div>
       <aside class="book">${bookForm(l.slug)}</aside>
@@ -436,6 +455,99 @@ document.getElementById("lbn").onclick=()=>{LB.i=(LB.i+1)%LB.list.length;showLb(
 lb.onclick=e=>{if(e.target===lb)closeLb()};
 addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")document.getElementById("lbp").click();if(e.key==="ArrowRight")document.getElementById("lbn").click()});
 
+/* ---------- Pages légales (contenu dans content/legal.json, modifiable dans /admin) ---------- */
+const val=(v,alt="")=>v&&String(v).trim()?esc(v):alt;
+function exploitantLigne(){const e=LEGAL.exploitant||{};return `${val(e.raisonSociale)}, ${val(e.forme)}${e.capital?` au capital de ${val(e.capital)}`:""}, ${val(e.rcs)}, dont le siège social est situé ${val(e.siege)}`}
+function annulationHtml(){const a=LEGAL.annulation||{},c=+a.complet||7,pj=+a.partielJours||2,pp=+a.partielPourcent||50;
+  const d=n=>n===2?"48 heures":n===1?"24 heures":`${n} jours`;
+  return `<ul>
+    <li><b>Jusqu'à ${d(c)} avant la date d'arrivée</b> : remboursement intégral.</li>
+    <li><b>Entre ${d(c)} et ${d(pj)} avant l'arrivée</b> : remboursement de ${pp} % du prix de l'hébergement ; les frais de ménage et la taxe de séjour sont remboursés en totalité.</li>
+    <li><b>Moins de ${d(pj)} avant l'arrivée, ou absence de présentation</b> : le prix de l'hébergement et les frais de ménage restent dus ; la taxe de séjour est remboursée.</li>
+    <li><b>Séjour interrompu</b> par le voyageur : aucun remboursement des nuits non utilisées, sauf la taxe de séjour correspondante.</li>
+  </ul>
+  <p>L'annulation se fait par e-mail à ${val((LEGAL.exploitant||{}).email,esc(CONTACT_EMAIL))}. La date de réception du message fait foi. Les remboursements sont effectués sur le moyen de paiement utilisé lors de la réservation, sous 14 jours.</p>
+  <p>Si l'exploitant doit annuler une réservation (par exemple en cas de sinistre rendant le logement inutilisable), le voyageur est remboursé intégralement et sans délai. Aucune autre indemnité n'est due, sauf faute de l'exploitant.</p>`}
+function mediateurHtml(){const m=LEGAL.mediateur||{};
+  return m.nom?`<p>Conformément aux articles L. 611-1 et suivants du Code de la consommation, le voyageur peut recourir gratuitement au médiateur de la consommation suivant, après une réclamation écrite restée sans réponse satisfaisante : <b>${val(m.nom)}</b>${m.adresse?`, ${val(m.adresse)}`:""}${m.site?` — <a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(m.site)}</a>`:""}.</p>`
+  :`<p>Conformément aux articles L. 611-1 et suivants du Code de la consommation, le voyageur peut recourir gratuitement à un médiateur de la consommation après une réclamation écrite restée sans réponse satisfaisante. Les coordonnées du médiateur sont communiquées sur simple demande.</p>`}
+const LEGAL_PAGES={
+  "mentions-legales":()=>{const e=LEGAL.exploitant||{},h=LEGAL.hebergeur||{};return `
+    <h1>Mentions légales</h1><p class="maj">Mises à jour le ${val(LEGAL.miseAJour)}</p>
+    <h2>Éditeur du site</h2>
+    <dl><dt>Société</dt><dd>${val(e.raisonSociale)} (${val(e.forme)})</dd>
+    ${e.capital?`<dt>Capital social</dt><dd>${val(e.capital)}</dd>`:""}
+    <dt>Immatriculation</dt><dd>${val(e.rcs)}</dd>
+    <dt>Siège social</dt><dd>${val(e.siege)}</dd>
+    ${e.tva?`<dt>N° de TVA</dt><dd>${val(e.tva)}</dd>`:""}
+    <dt>Représentée par</dt><dd>${val(e.representants)}</dd>
+    <dt>Directeur de la publication</dt><dd>${val(e.directeurPublication)}</dd>
+    <dt>E-mail</dt><dd><a href="mailto:${esc(e.email||CONTACT_EMAIL)}">${val(e.email,esc(CONTACT_EMAIL))}</a></dd>
+    ${e.telephone?`<dt>Téléphone</dt><dd>${val(e.telephone)}</dd>`:""}</dl>
+    <h2>Hébergement</h2>
+    <p>${val(h.nom)}, ${val(h.adresse)}${h.site?` — <a href="${esc(h.site)}" target="_blank" rel="noopener">${esc(h.site.replace(/^https?:\/\//,""))}</a>`:""}.</p>
+    <h2>Paiement</h2>
+    <p>Les paiements en ligne sont traités par Stripe Payments Europe, Ltd., 1 Grand Canal Street Lower, Grand Canal Dock, Dublin, D02 H210, Irlande. Les données de carte bancaire ne transitent pas par ce site et ne sont jamais conservées par l'éditeur.</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes et photographies de ce site sont la propriété de l'éditeur. Toute reproduction sans autorisation écrite est interdite.</p>
+    <h2>Données personnelles</h2>
+    <p>Voir la <a href="#confidentialite">politique de confidentialité</a>.</p>`},
+  "conditions":()=>{const e=LEGAL.exploitant||{},sj=LEGAL.sejour||{};const ners=LOGEMENTS.filter(l=>l.numeroEnregistrement);return `
+    <h1>Conditions générales de vente</h1><p class="maj">Mises à jour le ${val(LEGAL.miseAJour)}</p>
+    <h2>1. Objet</h2>
+    <p>Les présentes conditions régissent la location de courte durée des logements meublés proposés sur ce site, conclue entre ${exploitantLigne()} («&nbsp;l'exploitant&nbsp;»), et toute personne majeure effectuant une réservation («&nbsp;le voyageur&nbsp;»). Toute réservation implique leur acceptation sans réserve.</p>
+    <h2>2. Logements</h2>
+    <p>Les logements sont des meublés de tourisme situés au Mans. Leur description, leurs équipements et leur capacité maximale figurent sur leur page. Le nombre d'occupants, enfants compris, ne peut pas dépasser cette capacité.</p>
+    ${ners.length?`<ul>${ners.map(l=>`<li>${esc(l.nom)} : n° d'enregistrement ${esc(l.numeroEnregistrement)}</li>`).join("")}</ul>`:""}
+    <h2>3. Réservation</h2>
+    <p>Le voyageur choisit un logement, ses dates et le nombre de voyageurs, puis accepte les présentes conditions avant de payer. Le contrat est conclu dès la validation du paiement. Une confirmation est envoyée par e-mail à l'adresse indiquée. Le calendrier en ligne est synchronisé avec les autres canaux de réservation ; si une même période venait malgré tout à être réservée deux fois, la réservation la plus récente serait annulée et remboursée intégralement.</p>
+    <h2>4. Prix et paiement</h2>
+    <p>Les prix sont indiqués en euros, toutes taxes comprises. Le montant total, détaillé avant le paiement, comprend le prix de l'hébergement (nuits du vendredi et du samedi éventuellement à un tarif différent), les frais de ménage et la taxe de séjour. Il est réglé intégralement au moment de la réservation, par carte bancaire, via le prestataire de paiement sécurisé Stripe. Aucuns frais de service ne sont ajoutés.</p>
+    <h2>5. Taxe de séjour</h2>
+    <p>La taxe de séjour est perçue pour le compte de Le Mans Métropole et du Département de la Sarthe. Pour un meublé non classé, elle est égale, pour chaque nuit, à un pourcentage du prix de la nuitée par personne, dans la limite d'un plafond, majoré de la taxe additionnelle départementale, et multiplié par le nombre de voyageurs majeurs. Les personnes de moins de 18 ans en sont exonérées. Son montant figure séparément dans le détail du prix.</p>
+    <h2>6. Absence de droit de rétractation</h2>
+    <p>Conformément à l'article L. 221-28, 12° du Code de la consommation, le droit de rétractation ne s'applique pas aux prestations d'hébergement fournies à une date ou à une période déterminée. Une réservation confirmée ne peut donc être annulée que dans les conditions de l'article 7.</p>
+    <h2>7. Annulation</h2>
+    ${annulationHtml()}
+    <h2>8. Arrivée, départ et séjour</h2>
+    <p>${sj.arrivee?`L'arrivée se fait à partir de ${val(sj.arrivee)}`:"L'heure d'arrivée"}${sj.depart?` et le départ avant ${val(sj.depart)}`:" et l'heure de départ sont indiquées dans le message envoyé avant le séjour"}. Les instructions d'accès sont transmises avant l'arrivée.</p>
+    <p>${val(sj.reglement)}</p>
+    <h2>9. Responsabilité et assurance</h2>
+    <p>Le voyageur est responsable des dégradations causées pendant son séjour par lui-même ou les personnes qu'il héberge. Il lui est recommandé de vérifier que son assurance habitation couvre la villégiature. L'exploitant ne peut être tenu responsable des vols ou pertes d'objets personnels laissés dans le logement.</p>
+    <h2>10. Réclamations et médiation</h2>
+    <p>Toute réclamation est à adresser à ${val(e.email,esc(CONTACT_EMAIL))}, si possible pendant le séjour pour permettre d'y remédier rapidement.</p>
+    ${mediateurHtml()}
+    <h2>11. Droit applicable</h2>
+    <p>Les présentes conditions sont soumises au droit français. À défaut d'accord amiable, le litige est porté devant la juridiction compétente selon les règles légales.</p>`},
+  "confidentialite":()=>{const e=LEGAL.exploitant||{};const mail=val(e.email,esc(CONTACT_EMAIL));return `
+    <h1>Politique de confidentialité</h1><p class="maj">Mise à jour le ${val(LEGAL.miseAJour)}</p>
+    <h2>Responsable du traitement</h2>
+    <p>${exploitantLigne()}. Contact : ${mail}.</p>
+    <h2>Données collectées</h2>
+    <p>Lors d'une réservation : nom, adresse e-mail, téléphone, dates de séjour, nombre d'adultes et d'enfants, message éventuel, ainsi que le montant payé. Les données de carte bancaire sont saisies directement chez Stripe et ne sont jamais transmises à l'exploitant.</p>
+    <h2>Pourquoi et sur quelle base</h2>
+    <ul>
+      <li><b>Gérer la réservation et le séjour</b> (confirmation, accès au logement, échanges avec le voyageur) : exécution du contrat.</li>
+      <li><b>Respecter nos obligations légales</b> (comptabilité, collecte et déclaration de la taxe de séjour, fiche de police pour les voyageurs étrangers lorsque la loi l'exige) : obligation légale.</li>
+      <li><b>Prévenir la fraude au paiement</b> : intérêt légitime, via Stripe.</li>
+    </ul>
+    <p>Aucune donnée n'est utilisée à des fins publicitaires ni vendue.</p>
+    <h2>Destinataires</h2>
+    <ul>
+      <li>L'exploitant et, pour l'accueil et le ménage, son prestataire de services, pour le strict nécessaire (nom, dates, nombre de voyageurs).</li>
+      <li>Stripe Payments Europe, Ltd. (Irlande), pour le paiement.</li>
+      <li>Netlify, Inc. (États-Unis), qui héberge le site et les réservations.</li>
+      <li>Les administrations, lorsque la loi l'impose.</li>
+    </ul>
+    <p>Les transferts hors de l'Union européenne (hébergement chez Netlify) sont encadrés par les clauses contractuelles types de la Commission européenne ou le cadre de protection des données UE–États-Unis.</p>
+    <h2>Durée de conservation</h2>
+    <p>Les données de réservation sont conservées 5 ans après la fin du séjour, durée de prescription des actions en justice, puis supprimées. Les pièces comptables sont conservées 10 ans, comme l'exige la loi.</p>
+    <h2>Cookies</h2>
+    <p>Ce site n'utilise aucun cookie publicitaire ni outil de mesure d'audience. Les polices de caractères sont chargées depuis Google Fonts, ce qui transmet à Google l'adresse IP du visiteur. La page de paiement Stripe utilise ses propres cookies, nécessaires à la sécurité du paiement.</p>
+    <h2>Vos droits</h2>
+    <p>Vous pouvez accéder à vos données, les faire rectifier ou effacer, en limiter le traitement, vous y opposer ou en demander la portabilité, en écrivant à ${mail}. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>`}
+};
+
 /* ---------- Navigation ---------- */
 const nomSite=()=>`${SITE.nomDebut} ${SITE.nomFin}`.trim();
 function route(){
@@ -444,6 +556,7 @@ function route(){
   const l=LOGEMENTS.find(x=>x.slug===h);
   if(l){renderDetail(l);document.getElementById("v-logement").classList.add("on");document.title=l.nom+" · "+nomSite()}
   else if(h==="contact"){document.getElementById("contact-form-slot").innerHTML=bookForm(LOGEMENTS[0].slug,true);wireForm();document.getElementById("v-contact").classList.add("on");document.title="Réserver · "+nomSite()}
+  else if(LEGAL_PAGES[h]){document.getElementById("legal-box").innerHTML=LEGAL?LEGAL_PAGES[h]():"<p>Page momentanément indisponible.</p>";document.getElementById("v-legal").classList.add("on");document.title=document.querySelector("#legal-box h1")?.textContent+" · "+nomSite()}
   else if(h==="merci"){document.getElementById("v-merci").classList.add("on");renderMerci();document.title="Réservation · "+nomSite()}
   else{document.getElementById("v-accueil").classList.add("on");document.title=nomSite()}
   window.scrollTo(0,0);
@@ -453,6 +566,7 @@ function route(){
   try{
     const [s,l]=await Promise.all(["content/site.json","content/logements.json"].map(u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(u);return r.json()})));
     SITE=s;LOGEMENTS=(l.logements||[]).filter(x=>x.slug&&x.nom);CONTACT_EMAIL=s.emailContact||"";
+    try{LEGAL=await fetch("content/legal.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null)}catch(e){LEGAL=null}
     applyTheme(s.theme);renderHome();
     addEventListener("hashchange",route);route();
   }catch(e){
