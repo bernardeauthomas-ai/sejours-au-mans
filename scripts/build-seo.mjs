@@ -15,7 +15,7 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const nomSite = `${site.nomDebut || "Séjours"} ${site.nomFin || "au Mans"}`.trim();
 const num = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return Number.isFinite(n) ? n : undefined; };
-const img = (u, w = 1200) => (/muscache\.com/.test(u) || String(u).startsWith("/")) ? `/.netlify/images?url=${encodeURIComponent(String(u).split("?")[0])}&w=${w}&q=78` : u;
+const img = (u, w = 1200) => (/muscache\.com/.test(u) || String(u).startsWith("/")) ? `/.netlify/images?url=${encodeURIComponent(String(u).split("?")[0])}&w=${w}&q=85` : u;
 const cut = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…"; };
 
 const theme = site.theme || {};
@@ -106,7 +106,7 @@ footer{margin-top:80px;border-top:1px solid var(--line);padding:32px 0;font-size
   <p class="lead">${esc(l.accroche || "")} — ${esc(l.quartier || "Le Mans")}</p>
   <div class="faits"><span>${esc(l.voyageurs)} voyageurs</span><span>${esc(l.chambres)} chambre(s)</span><span>${esc(l.lits || "")}</span><span>${esc(l.sdb)} salle(s) de bain</span>${l.surface ? `<span>${esc(l.surface)}</span>` : ""}</div>
   <a class="btn" href="/#${l.slug}">Voir les disponibilités et réserver</a>
-  <div class="galerie">${photos.map((p, i) => `<img src="${esc(img(p, 900))}" alt="${esc(l.nom)}, location au Mans – photo ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" width="800" height="600">`).join("")}</div>
+  <div class="galerie">${photos.map((p, i) => `<img src="${esc(img(p, 1200))}" alt="${esc(l.nom)}, location au Mans – photo ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" width="800" height="600">`).join("")}</div>
   <div class="cols">
     <div>
       <h2>Le logement</h2>

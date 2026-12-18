@@ -235,7 +235,7 @@ let SITE, LOGEMENTS, CONTACT_EMAIL, LEGAL;
 
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 // Photos servies depuis votre site (Netlify) : redimensionnées, converties au format le plus léger et mises en cache.
-const sz=(u,w)=>(/muscache\.com/.test(u)||u.startsWith("/"))?"/.netlify/images?url="+encodeURIComponent(u.split("?")[0])+"&w="+w+"&q=78":u;
+const sz=(u,w)=>(/muscache\.com/.test(u)||u.startsWith("/"))?"/.netlify/images?url="+encodeURIComponent(u.split("?")[0])+"&w="+w+"&q=85":u;
 
 /* ---------- Thème : police et couleurs choisies dans /admin ---------- */
 const SERIF_FALLBACK='Georgia, "Times New Roman", serif', SANS_FALLBACK='system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -268,7 +268,7 @@ function renderHome(){
   const mt=document.getElementById("mailtxt");mt.textContent=CONTACT_EMAIL;mt.href="mailto:"+CONTACT_EMAIL;
   document.getElementById("cards").innerHTML=LOGEMENTS.map(l=>`
     <a class="card" href="#${l.slug}">
-      <div class="ph">${l.photos[0]?`<img src="${esc(sz(l.photos[0],720))}" alt="${esc(l.nom)}" loading="lazy">`:""}</div>
+      <div class="ph">${l.photos[0]?`<img src="${esc(sz(l.photos[0],900))}" alt="${esc(l.nom)}" loading="lazy">`:""}</div>
       <div><div class="tag">${esc(l.accroche)}</div><h3>${esc(l.nom)}</h3></div>
       <div class="meta"><span>${l.voyageurs} voyageurs · ${l.chambres} chambre${l.chambres>1?"s":""}</span>${l.note?`<span><span class="star">★ ${esc(l.note)}</span> (${esc(l.avis)})</span>`:""}</div>
     </a>`).join("");
@@ -411,7 +411,7 @@ function renderDetail(l){
       ${l.note?`<div class="meta"><span class="star">★ ${esc(l.note)}</span>&nbsp;· ${esc(l.avis)} avis voyageurs</div>`:""}
     </div>
     <div class="mosaic">
-      ${p.slice(0,5).map((u,k)=>`<button data-i="${k}" aria-label="Agrandir la photo ${k+1}"><img src="${esc(sz(u,k?720:1200))}" alt="${esc(l.nom)}, photo ${k+1}" ${k?'loading="lazy"':""}></button>`).join("")}
+      ${p.slice(0,5).map((u,k)=>`<button data-i="${k}" aria-label="Agrandir la photo ${k+1}"><img src="${esc(sz(u,k?900:1800))}" alt="${esc(l.nom)}, photo ${k+1}" ${k?'loading="lazy"':""}></button>`).join("")}
       ${p.length>1?`<button class="all" data-i="0">Voir les ${p.length} photos</button>`:""}
     </div>
     <div class="detail">
@@ -448,7 +448,7 @@ async function renderMerci(){
 
 /* ---------- Galerie ---------- */
 let LB={list:[],i:0};const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
-function showLb(){lbimg.src=sz(LB.list[LB.i],1440);document.getElementById("lbc").textContent=(LB.i+1)+" / "+LB.list.length}
+function showLb(){lbimg.src=sz(LB.list[LB.i],2400);document.getElementById("lbc").textContent=(LB.i+1)+" / "+LB.list.length}
 function openLb(list,i){LB={list,i};showLb();lb.classList.add("open");document.getElementById("lbx").focus()}
 function closeLb(){lb.classList.remove("open")}
 document.getElementById("lbx").onclick=closeLb;
