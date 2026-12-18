@@ -3,6 +3,9 @@
   publish = "public"
   functions = "netlify/functions"
 
+[images]
+  remote_images = ["https://a0\\.muscache\\.com/.*"]
+
 [functions]
   node_bundler = "esbuild"
 

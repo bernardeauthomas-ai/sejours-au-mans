@@ -234,8 +234,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 let SITE, LOGEMENTS, CONTACT_EMAIL, LEGAL;
 
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-// Photos Airbnb : on demande la bonne taille ; photos déposées via /admin : servies telles quelles.
-const sz=(u,w)=>/muscache\.com/.test(u)?u.split("?")[0]+"?im_w="+w:u;
+// Photos servies depuis votre site (Netlify) : redimensionnées, converties au format le plus léger et mises en cache.
+const sz=(u,w)=>(/muscache\.com/.test(u)||u.startsWith("/"))?"/.netlify/images?url="+encodeURIComponent(u.split("?")[0])+"&w="+w+"&q=78":u;
 
 /* ---------- Thème : police et couleurs choisies dans /admin ---------- */
 const SERIF_FALLBACK='Georgia, "Times New Roman", serif', SANS_FALLBACK='system-ui, -apple-system, "Segoe UI", sans-serif';
