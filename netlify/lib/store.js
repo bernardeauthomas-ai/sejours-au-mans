@@ -9,7 +9,7 @@ export async function listBookings(slug) {
   const { blobs } = await store().list({ prefix: slug + "/" });
   const all = await Promise.all(blobs.map((b) => store().get(b.key, { type: "json" })));
   // Les réservations de test (cs_test_…) sont ignorées dès que la clé Stripe réelle (sk_live_) est en place.
-  const live = String(process.env.STRIPE_SECRET_KEY || "").startsWith("sk_live");
+  const live = /^(sk|rk)_live_/.test(String(process.env.STRIPE_SECRET_KEY || ""));
   return all.filter((b) => b && !(live && String(b.id).startsWith("cs_test_")));
 }
 
