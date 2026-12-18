@@ -62,9 +62,17 @@ Cliquez sur **Publier** : le site est à jour une à deux minutes plus tard. Le 
 
 ## 4. Renseigner vos tarifs
 
-Dans l'administration, ouvrez **Logements et tarifs** et remplissez pour chaque logement le prix par nuit, le ménage, la taxe de séjour (barème de Le Mans Métropole) et le nombre minimum de nuits.
+Dans l'administration, ouvrez **Logements et tarifs** et remplissez pour chaque logement le prix par nuit, le prix du week-end, le ménage et le nombre minimum de nuits.
 
 Tant que le prix par nuit est vide, le site n'encaisse rien pour ce logement : il prépare une demande de réservation par e-mail à la place.
+
+**Taxe de séjour.** Elle est calculée automatiquement à chaque réservation, nuit par nuit, selon la règle de Le Mans Métropole pour les logements non classés :
+- prix de la nuit ÷ nombre de voyageurs × 2,5 % ;
+- plafonné à 4 € par personne et par nuit ;
+- plus 10 % pour le Département de la Sarthe ;
+- multiplié par le nombre d'adultes, les mineurs étant exonérés.
+
+Le formulaire de réservation demande donc séparément le nombre d'adultes et d'enfants. Si Le Mans Métropole change ses taux, modifiez-les dans l'administration (Logements et tarifs → Taxe de séjour). Le montant de taxe de chaque réservation figure dans Stripe, dans la description du paiement, ce qui vous sert pour la déclaration trimestrielle à Le Mans Métropole.
 
 ## 5. Brancher Stripe
 
@@ -110,6 +118,3 @@ Passez ensuite aux clés `sk_live_` et au webhook live.
 - **Annulations et remboursements** : ils se font depuis Stripe, avec le bouton Rembourser. Pensez à ajouter vos conditions d'annulation et vos mentions légales avant l'ouverture.
 - **Identifiants techniques** (« Identifiant » et « Variable du calendrier Airbnb » en bas de chaque logement) : ne les modifiez pas pour un logement existant. Ils ne servent qu'à l'ajout d'un nouveau logement.
 - **Tests de la logique de réservation** : lancez `npm test`.
- 
- 
- 
