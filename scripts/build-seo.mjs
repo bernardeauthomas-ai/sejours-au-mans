@@ -15,7 +15,7 @@ const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").
 const jsonld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 const nomSite = `${site.nomDebut || "Séjours"} ${site.nomFin || "au Mans"}`.trim();
 const num = (v) => { const n = parseFloat(String(v ?? "").replace(",", ".")); return Number.isFinite(n) ? n : undefined; };
-const img = (u, w = 1200) => (/muscache\.com/.test(u) || String(u).startsWith("/")) ? `/.netlify/images?url=${encodeURIComponent(String(u).split("?")[0])}&w=${w}&q=85` : u;
+const img = (u, w = 1200) => (/muscache\.com/.test(u) || String(u).startsWith("/")) ? `/.netlify/images?url=${encodeURIComponent(/muscache\.com/.test(u) ? String(u).split("?")[0] + "?im_w=2560" : String(u))}&w=${w}&q=85` : u;
 const cut = (s, n) => { s = String(s || "").replace(/\s+/g, " ").trim(); return s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)) + "…"; };
 
 const theme = site.theme || {};
