@@ -1,5 +1,5 @@
 // Logique partagée : dates, lecture iCal, disponibilités, calcul du prix.
-import { LOGEMENTS, HORIZON_MOIS, TAXE } from "./logements.js";
+import { LOGEMENTS, HORIZON_MOIS, TAXE, findCode } from "./logements.js";
 
 const DAY = 86400000;
 
@@ -59,7 +59,20 @@ export function taxeNuit(prixNuit, adultes, enfants, taxe = TAXE) {
 }
 
 // Calcule le prix d'un séjour. Lève une erreur lisible si la demande est invalide.
-export function quote(slug, arrivee, depart, adultes, enfants = 0, today = new Date().toISOString().slice(0, 10)) {
+// Remise applicable : la plus avantageuse entre séjour long (semaine / mois) et code de réduction (non cumulables).
+export function remisePour(l, nuits, code) {
+  const opts = [];
+  if (nuits >= 28 && l.remiseMois > 0) opts.push({ pct: l.remiseMois, libelle: "Remise séjour au mois" });
+  else if (nuits >= 7 && l.remiseSemaine > 0) opts.push({ pct: l.remiseSemaine, libelle: "Remise séjour à la semaine" });
+  if (code) {
+    const c = findCode(code);
+    if (!c) throw new Error("Ce code de réduction n'est pas valable.");
+    opts.push({ pct: c.pourcentage, libelle: `Code ${c.code}`, code: c.code });
+  }
+  return opts.sort((x, y) => y.pct - x.pct)[0] || null;
+}
+
+export function quote(slug, arrivee, depart, adultes, enfants = 0, today = new Date().toISOString().slice(0, 10), code = "") {
   const l = LOGEMENTS[slug];
   if (!l) throw new Error("Logement inconnu.");
   if (!isIso(arrivee) || !isIso(depart)) throw new Error("Dates invalides.");
@@ -77,17 +90,26 @@ export function quote(slug, arrivee, depart, adultes, enfants = 0, today = new D
   if (ad + en > l.voyageursMax) throw new Error(`Ce logement accueille jusqu'à ${l.voyageursMax} voyageurs.`);
   if (!l.prixNuit) throw new Error("Le paiement en ligne n'est pas encore activé pour ce logement.");
 
-  let hebergement = 0, taxeBrute = 0;
+  const remise = remisePour(l, nuits, code);
+  const r2 = (x) => Math.round(x * 100) / 100;
+  let brut = 0, hebergement = 0, taxeBrute = 0;
   for (let n = a; n < d; n++) {
     const jour = new Date(n * DAY).getUTCDay(); // 5 = vendredi, 6 = samedi
     const prix = (jour === 5 || jour === 6) && l.prixWeekend ? l.prixWeekend : l.prixNuit;
-    hebergement += prix;
-    taxeBrute += taxeNuit(prix, ad, en);
+    const net = remise ? r2(prix * (1 - remise.pct / 100)) : prix; // la taxe de séjour se calcule sur le prix réellement payé
+    brut += prix;
+    hebergement += net;
+    taxeBrute += taxeNuit(net, ad, en);
   }
+  hebergement = r2(hebergement);
   const menage = l.menage || 0;
-  const taxe = Math.round(taxeBrute * 100) / 100;
-  const total = Math.round((hebergement + menage + taxe) * 100) / 100;
-  return { slug, nom: l.nom, arrivee, depart, adultes: ad, enfants: en, voyageurs: ad + en, nuits, hebergement, menage, taxe, total };
+  const taxe = r2(taxeBrute);
+  const total = r2(hebergement + menage + taxe);
+  return {
+    slug, nom: l.nom, arrivee, depart, adultes: ad, enfants: en, voyageurs: ad + en, nuits,
+    hebergementBrut: r2(brut), remise: remise ? { ...remise, montant: r2(brut - hebergement) } : null,
+    hebergement, menage, taxe, total,
+  };
 }
 
 // Infos publiques renvoyées au site (pas de secret).
@@ -96,6 +118,7 @@ export function publicPricing(slug) {
   return {
     prixNuit: l.prixNuit, prixWeekend: l.prixWeekend, menage: l.menage,
     taxe: TAXE, nuitsMin: l.nuitsMin, voyageursMax: l.voyageursMax,
+    remiseSemaine: l.remiseSemaine, remiseMois: l.remiseMois,
     horizonMois: HORIZON_MOIS, paiement: Boolean(l.prixNuit),
   };
 }

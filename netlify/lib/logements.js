@@ -16,6 +16,8 @@ export const LOGEMENTS = Object.fromEntries(
       prixWeekend: num(l.prixWeekend),
       menage: num(l.menage) || 0,
       nuitsMin: num(l.nuitsMin) || 1,
+      remiseSemaine: Math.min(Math.max(num(l.remiseSemaine) || 0, 0), 90), // % dès 7 nuits
+      remiseMois: Math.min(Math.max(num(l.remiseMois) || 0, 0), 90),       // % dès 28 nuits
       icalEnv: l.icalEnv,
     },
   ])
@@ -31,3 +33,9 @@ export const TAXE = {
   plafond: num(t.plafond) ?? 4,
   additionnelle: num(t.additionnelle) ?? 10,
 };
+
+// Codes de réduction créés dans /admin (pourcentage sur l'hébergement, hors ménage).
+export const CODES = (data.codesPromo || [])
+  .filter((c) => c && c.code && c.actif !== false && num(c.pourcentage) > 0)
+  .map((c) => ({ code: String(c.code).trim().toUpperCase(), pourcentage: Math.min(num(c.pourcentage), 90) }));
+export const findCode = (code) => CODES.find((c) => c.code === String(code || "").trim().toUpperCase()) || null;

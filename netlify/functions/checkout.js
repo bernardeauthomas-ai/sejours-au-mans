@@ -19,7 +19,7 @@ export default async (req) => {
   if (body.cgv !== true) return Response.json({ error: "Acceptez les conditions de vente avant de réserver." }, { status: 400 });
 
   let q;
-  try { q = quote(body.logement, body.arrivee, body.depart, body.adultes ?? body.voyageurs, body.enfants ?? 0); }
+  try { q = quote(body.logement, body.arrivee, body.depart, body.adultes ?? body.voyageurs, body.enfants ?? 0, undefined, clip(body.code, 40)); }
   catch (e) { return Response.json({ error: e.message }, { status: 400 }); }
 
   try {
@@ -32,7 +32,8 @@ export default async (req) => {
   const fr = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("fr-FR", { timeZone: "UTC" });
   const cents = (e) => Math.round(e * 100);
   const line = (name, amount) => ({ quantity: 1, price_data: { currency: "eur", unit_amount: cents(amount), product_data: { name } } });
-  const items = [line(`${q.nom} · ${q.nuits} nuit${q.nuits > 1 ? "s" : ""} du ${fr(q.arrivee)} au ${fr(q.depart)}`, q.hebergement)];
+  const rem = q.remise ? ` · ${q.remise.libelle} −${q.remise.pct} % (${q.hebergementBrut.toFixed(2).replace(".", ",")} € → ${q.hebergement.toFixed(2).replace(".", ",")} €)` : "";
+  const items = [line(`${q.nom} · ${q.nuits} nuit${q.nuits > 1 ? "s" : ""} du ${fr(q.arrivee)} au ${fr(q.depart)}${rem}`, q.hebergement)];
   if (q.menage) items.push(line("Frais de ménage", q.menage));
   if (q.taxe) items.push(line(`Taxe de séjour (${q.adultes} adulte${q.adultes > 1 ? "s" : ""})`, q.taxe));
 
@@ -49,6 +50,7 @@ export default async (req) => {
       logement: q.slug, arrivee: q.arrivee, depart: q.depart, voyageurs: String(q.voyageurs),
       adultes: String(q.adultes), enfants: String(q.enfants), taxeSejour: String(q.taxe),
       cgvAcceptees: new Date().toISOString(),
+      remise: q.remise ? `${q.remise.libelle} -${q.remise.pct}% (-${q.remise.montant} EUR)` : "",
       nom, telephone: clip(body.telephone, 40), message: clip(body.message, 450),
     },
     success_url: `${origin}/?session={CHECKOUT_SESSION_ID}#merci`,

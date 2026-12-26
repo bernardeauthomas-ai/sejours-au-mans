@@ -52,6 +52,26 @@ test("refuse les demandes invalides", () => {
   assert.throws(() => quote("echappee-mancelle", "2027-01-07", "2027-01-10", 2, 1, "2026-12-10"), /jusqu'à 2/);
   assert.throws(() => quote("echappee-mancelle", "2027-01-07", "2027-01-10", 0, 2, "2026-12-10"), /au moins un adulte/);
   assert.throws(() => quote("echappee-mancelle", "2026-11-01", "2026-11-05", 2, 0, "2026-12-10"), /passée/);
-  assert.throws(() => quote("petite-boheme", "2027-01-07", "2027-01-10", 2, 0, "2026-12-10"), /pas encore activé/);
+  { const l = LOGEMENTS["petite-boheme"], p = l.prixNuit; l.prixNuit = null;
+    assert.throws(() => quote("petite-boheme", "2027-01-07", "2027-01-10", 2, 0, "2026-12-10"), /pas encore activé/);
+    l.prixNuit = p; }
   assert.throws(() => quote("echappee-mancelle", "2028-11-05", "2028-11-08", 2, 0, "2026-12-10"), /pas encore ouvertes/);
+});
+
+test("remises séjour long et codes : la plus avantageuse s'applique, taxe sur le prix remisé", async () => {
+  const { remisePour } = await import("../netlify/lib/booking.js");
+  const l = { remiseSemaine: 10, remiseMois: 25 };
+  assert.equal(remisePour(l, 6, ""), null);
+  assert.equal(remisePour(l, 7, "").pct, 10);
+  assert.equal(remisePour(l, 28, "").pct, 25);
+  assert.throws(() => remisePour(l, 3, "FAUXCODE"), /pas valable/);
+  const e = LOGEMENTS["echappee-mancelle"];
+  const sav = { ...e };
+  Object.assign(e, { prixNuit: 100, prixWeekend: null, menage: 0, nuitsMin: 1, remiseSemaine: 10, remiseMois: 0 });
+  const q = quote("echappee-mancelle", "2027-09-06", "2027-09-13", 2, 0, "2027-01-01");
+  assert.equal(q.hebergementBrut, 700);
+  assert.equal(q.hebergement, 630);
+  assert.equal(q.remise.montant, 70);
+  assert.equal(q.taxe, Math.round(taxeNuit(90, 2, 0) * 7 * 100) / 100);
+  Object.assign(e, sav);
 });

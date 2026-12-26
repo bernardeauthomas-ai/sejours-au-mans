@@ -234,6 +234,18 @@ collections:
               - { label: "Taux (% du prix de la nuit par personne)", name: taux, widget: number, value_type: float, min: 0, max: 5, default: 2.5 }
               - { label: "Plafond par personne et par nuit (€)", name: plafond, widget: number, value_type: float, min: 0, default: 4 }
               - { label: "Taxe additionnelle du Département (%)", name: additionnelle, widget: number, value_type: float, min: 0, default: 10 }
+          - label: Codes de réduction
+            name: codesPromo
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.code}} · −{{fields.pourcentage}} %"
+            hint: "Le voyageur saisit le code au moment de réserver. La remise s'applique au prix des nuits (pas au ménage). Si une remise semaine/mois existe aussi, la plus avantageuse s'applique (pas de cumul)."
+            fields:
+              - { label: "Code (ex. BIENVENUE10)", name: code, widget: string, pattern: ["^[A-Za-z0-9_-]{3,30}$", "3 à 30 lettres ou chiffres, sans espace"] }
+              - { label: Réduction (%), name: pourcentage, widget: number, value_type: float, min: 1, max: 90 }
+              - { label: Actif, name: actif, widget: boolean, default: true }
+              - { label: "Note pour vous (facultatif)", name: note, widget: string, required: false }
           - label: Logements
             name: logements
             widget: list
@@ -268,6 +280,24 @@ collections:
                 required: false
                 hint: "Facultatif. Vide = même prix que la semaine."
               - { label: Frais de ménage (€), name: menage, widget: number, value_type: float, min: 0, default: 0 }
+              - label: Remise séjour à la semaine (%, dès 7 nuits)
+                name: remiseSemaine
+                widget: number
+                value_type: float
+                min: 0
+                max: 90
+                default: 0
+                required: false
+                hint: "Ex. 10 = −10 % sur le prix des nuits pour 7 nuits ou plus. 0 = pas de remise. Le ménage n'est pas remisé."
+              - label: Remise séjour au mois (%, dès 28 nuits)
+                name: remiseMois
+                widget: number
+                value_type: float
+                min: 0
+                max: 90
+                default: 0
+                required: false
+                hint: "Ex. 25 = −25 % pour 28 nuits ou plus (remplace la remise semaine)."
               - { label: Nombre minimum de nuits, name: nuitsMin, widget: number, value_type: int, min: 1, default: 1 }
 
               # Capacité
