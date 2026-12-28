@@ -1,5 +1,22 @@
 {
   "horizonMois": 12,
+  "taxeSejour": {
+    "taux": 2.5,
+    "plafond": 4,
+    "additionnelle": 10
+  },
+  "codesPromo": [
+    {
+      "actif": true,
+      "code": "semaine",
+      "pourcentage": 10
+    },
+    {
+      "actif": true,
+      "code": "mois",
+      "pourcentage": 20
+    }
+  ],
   "logements": [
     {
       "equipements": [
@@ -55,6 +72,7 @@
       "intro": "Avec Charlotte, nous avons le plaisir de vous accueillir dans notre appartement entièrement repensé pour votre confort et votre bien-être, situé en plein cœur du Mans.\n\nNous avons transformé un ancien atelier de peinture en un espace contemporain et chaleureux, alliant charme historique et modernité. Chaque détail a été pensé pour vous offrir une expérience inoubliable, que ce soit pour un séjour romantique, une escapade entre amis ou un voyage d'affaires.",
       "nom": "L'échappée Mancelle",
       "surface": "75 m²",
+      "remiseMois": 0,
       "taxeSejour": 3.7,
       "acces": "Le logement dispose d'une place de parking privative dans un garage situé à 30 m de l'entrée de l'immeuble. Le badge d'accès vous attend sur le plan de travail de la cuisine.",
       "chambres": 1,
@@ -64,6 +82,7 @@
       "prixWeekend": 150,
       "quartier": "Centre-ville · Quartier Washington",
       "voyageurs": 2,
+      "remiseSemaine": 0,
       "lits": "1 lit king size",
       "distances": [
         {
@@ -92,9 +111,7 @@
         }
       ],
       "avis": 50,
-      "logement": "Le salon/séjour fait 45 m², la chambre 15 m² et la salle de bain 15 m².",
-      "remiseSemaine": 0,
-      "remiseMois": 0
+      "logement": "Le salon/séjour fait 45 m², la chambre 15 m² et la salle de bain 15 m²."
     },
     {
       "equipements": [
@@ -147,6 +164,7 @@
       "intro": "Ce charmant et lumineux T2 au style bohème se situe tout proche du Vieux Mans (100 m). Vous pourrez ainsi vous y balader à pied et explorer ses magnifiques ruelles.\n\nC'est un logement paisible où vous disposerez d'un salon/séjour avec une cuisine tout équipée, d'une salle de bain et d'une chambre à l'étage avec vue sur la ville du Mans.",
       "nom": "La petite bohème du vieux Mans",
       "surface": "",
+      "remiseMois": 0,
       "taxeSejour": 0,
       "acces": "",
       "chambres": 1,
@@ -156,6 +174,7 @@
       "prixWeekend": 50,
       "quartier": "Vieux Mans · Croix de Pierre",
       "voyageurs": 4,
+      "remiseSemaine": 0,
       "lits": "2 lits",
       "distances": [
         {
@@ -164,9 +183,7 @@
         }
       ],
       "avis": 332,
-      "logement": "",
-      "remiseSemaine": 0,
-      "remiseMois": 0
+      "logement": ""
     },
     {
       "equipements": [
@@ -220,6 +237,7 @@
       "intro": "Ce charmant T2 en duplex au style industriel moderne se situe tout proche du Vieux Mans (100 m). Vous pourrez ainsi vous y balader à pied et explorer ses magnifiques ruelles.\n\nC'est un logement paisible où vous disposerez d'un salon/séjour avec une cuisine équipée, d'une salle de bain et d'une chambre à l'étage.",
       "nom": "Le Man'hattan",
       "surface": "",
+      "remiseMois": 0,
       "taxeSejour": 0,
       "acces": "",
       "chambres": 1,
@@ -229,6 +247,7 @@
       "prixWeekend": 49,
       "quartier": "Vieux Mans-Croix de Pierre",
       "voyageurs": 2,
+      "remiseSemaine": 0,
       "lits": "1 lit",
       "distances": [
         {
@@ -237,10 +256,7 @@
         }
       ],
       "avis": 265,
-      "logement": "",
-      "remiseSemaine": 0,
-      "remiseMois": 0
+      "logement": ""
     }
-  ],
-  "codesPromo": []
+  ]
 }
