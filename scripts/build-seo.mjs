@@ -59,6 +59,10 @@ function page(l) {
 <title>${esc(titre)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#12302b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="${esc(nomSite)}">
@@ -160,6 +164,7 @@ const business = {
   name: nomSite,
   description: site.intro,
   url: SITE_URL + "/",
+  logo: SITE_URL + "/icon-512.png",
   telephone: legal.exploitant?.telephone ? "+33" + legal.exploitant.telephone.replace(/\D/g, "").replace(/^0/, "") : undefined,
   email: site.emailContact,
   image: logements.map((l) => l.photos?.[0]).filter(Boolean),
