@@ -75,3 +75,16 @@ test("remises séjour long et codes : la plus avantageuse s'applique, taxe sur l
   assert.equal(q.taxe, Math.round(taxeNuit(90, 2, 0) * 7 * 100) / 100);
   Object.assign(e, sav);
 });
+
+test("périodes spéciales : prix et séjour minimum de l'événement", () => {
+  const e = LOGEMENTS["man-hattan"], sav = { ...e };
+  Object.assign(e, { prixNuit: 50, prixWeekend: null, menage: 0, nuitsMin: 2, remiseSemaine: 0, remiseMois: 0,
+    periodes: [{ nom: "24 Heures du Mans", debut: "2027-06-10", fin: "2027-06-13", prixNuit: 200, nuitsMin: 3 }] });
+  assert.throws(() => quote("man-hattan", "2027-06-11", "2027-06-13", 2, 0, "2027-01-01"), /3 nuits.*24 Heures/);
+  const q = quote("man-hattan", "2027-06-09", "2027-06-12", 2, 0, "2027-01-01"); // 1 nuit normale + 2 nuits événement
+  assert.equal(q.hebergement, 50 + 200 + 200);
+  assert.equal(q.evenement, "24 Heures du Mans");
+  const q2 = quote("man-hattan", "2027-07-01", "2027-07-03", 2, 0, "2027-01-01");
+  assert.equal(q2.hebergement, 100);
+  Object.assign(e, sav);
+});

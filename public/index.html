@@ -308,6 +308,31 @@ footer nav a:hover{color:#fff!important}
 .code-row button:hover{background:var(--forest);color:var(--bg)}
 .code-msg{display:block;margin-top:6px;font-size:12.5px;min-height:1em}.code-msg.ok{color:var(--sage)}.code-msg.err{color:#b4483c}
 .price .rem{color:var(--sage);font-weight:500}
+
+/* Calendrier lisible : disponible / réservé / séjour choisi */
+.cal-hint{font-size:14px;margin:0 0 10px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--sage) 12%,#fff);color:var(--forest);line-height:1.5}
+.cal-hint span{color:var(--muted)}.cal-hint .okh{color:var(--sage)}
+.cal-hint button{all:unset;cursor:pointer;margin-left:6px;font-size:12px;text-decoration:underline;color:var(--forest)}
+.cal-grid{gap:4px}
+.cal-grid .d{border-radius:8px;font-size:14px;font-weight:400}
+.cal-grid .d.ok{background:#fff;color:var(--forest);font-weight:600;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sage) 45%,transparent)}
+.cal-grid .d.ok:hover{background:var(--sage)!important;color:#fff}
+.cal-grid .d.busy{color:color-mix(in srgb,var(--muted) 55%,transparent);text-decoration:line-through;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 7%,transparent) 0 3px,transparent 3px 7px)}
+.cal-grid .d.short{color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.cal-grid .d.past{color:color-mix(in srgb,var(--muted) 30%,transparent);background:none;text-decoration:none}
+.cal-grid .d.sel,.cal-grid .d.sel:hover{background:var(--forest)!important;color:#fff!important;box-shadow:none;text-decoration:none}
+.cal-grid .d.in{background:color-mix(in srgb,var(--sage) 22%,transparent)!important;color:var(--forest);border-radius:4px;text-decoration:none}
+.cal-grid .d.today:not(.sel){outline:1px solid var(--gold);outline-offset:-3px}
+.cal-key{flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.cal-key i{width:14px;height:14px;border-radius:4px;border:0}
+.cal-key .k-ok{background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sage) 45%,transparent)}
+.cal-key .k-busy{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--ink) 18%,transparent) 0 2px,transparent 2px 5px)}
+.cal-key .k-sel{background:var(--forest)}
+
+.cal-grid .d.evt{position:relative}
+.cal-grid .d.evt::after{content:"";position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--gold)}
+.cal-key .k-evt{background:var(--gold);border-radius:50%;width:8px;height:8px;margin-top:3px}
+.price .evtl{font-size:12.5px;color:var(--muted);margin-top:-4px}
 </style>
 </head>
 <body>
@@ -438,7 +463,8 @@ function bookForm(sel,choix){
     <p class="sub" id="bk-sub">Calendrier synchronisé avec nos réservations.</p>
     <p class="promo-hint" id="bk-promo" hidden></p>
     ${choix?`<div class="fld"><label for="f-log">Logement</label><select id="f-log">${LOGEMENTS.map(l=>`<option value="${l.slug}" ${l.slug===sel?"selected":""}>${esc(l.nom)}</option>`).join("")}</select></div>`:`<input type="hidden" id="f-log" value="${sel}">`}
-    <div class="cal" id="cal" aria-live="polite"></div>
+    <div class="cal-hint" id="cal-hint" aria-live="polite"></div>
+    <div class="cal" id="cal"></div>
     <div class="range"><div><small>Arrivée</small><b id="r-in">Choisir</b></div><div><small>Départ</small><b id="r-out">—</b></div></div>
     <div class="fields">
       <div><label for="f-ad">Adultes</label><select id="f-ad"></select></div>
@@ -464,8 +490,16 @@ function wireForm(){
   const msg=t=>{const m=$("f-ok");m.style.display=t?"block":"none";m.textContent=t||""};
   const isBusy=n=>st.busy.some(([s,e])=>dnum(s)<=n&&n<dnum(e));
   const freeBetween=(a,d)=>{for(let n=a;n<d;n++)if(isBusy(n))return false;return true};
+  const minN=()=>(st.tarifs&&st.tarifs.nuitsMin)||1;
+  const perDe=n=>((st.tarifs&&st.tarifs.periodes)||[]).find(p=>dnum(p.debut)<=n&&n<=dnum(p.fin))||null;
+  // Séjour minimum pour un séjour [a, d) : le plus exigeant entre la règle habituelle et les événements traversés.
+  const minFor=(a,d)=>{let m=minN();for(let n=a;n<d;n++){const p=perDe(n);if(p&&p.nuitsMin>m)m=p.nuitsMin}return m};
+  // Une arrivée n'est proposée que si un séjour assez long tient avant la prochaine réservation.
+  const canArrive=n=>{if(n<todayN||isBusy(n))return false;
+    for(let d=n+1;d<=Math.min(maxN(),n+90);d++){if(isBusy(d-1))return false;if(d-n>=minFor(n,d))return true}return false};
+  const firstDepart=a=>{for(let d=a+1;d<=Math.min(maxN(),a+90);d++){if(isBusy(d-1))return null;if(d-a>=minFor(a,d))return d}return null};
   const maxN=()=>{const h=new Date();h.setMonth(h.getMonth()+(st.tarifs?.horizonMois||12));return dnum(h.toLocaleDateString("en-CA"))};
-  const nightly=n=>{const t=st.tarifs,w=new Date(n*DAY).getUTCDay();return (w===5||w===6)&&t.prixWeekend?t.prixWeekend:t.prixNuit};
+  const nightly=n=>{const t=st.tarifs,w=new Date(n*DAY).getUTCDay(),p=(t.periodes||[]).find(x=>dnum(x.debut)<=n&&n<=dnum(x.fin));if(p&&p.prixNuit)return p.prixNuit;return (w===5||w===6)&&t.prixWeekend?t.prixWeekend:t.prixNuit};
   // Taxe de séjour (logement non classé) : prix de la nuit ÷ voyageurs × taux, plafonné, + part du Département, × adultes.
   const taxeNuit=(prix,ad,en,x)=>Math.min(prix/(ad+en)*x.taux/100,x.plafond)*(1+x.additionnelle/100)*ad;
   // Remise : la plus avantageuse entre séjour long et code (même règle que le serveur, qui recalcule tout au paiement).
@@ -481,11 +515,18 @@ function wireForm(){
     const t=st.tarifs;if(!t||!t.paiement||st.a==null||st.d==null)return null;
     const ad=+$("f-ad").value,en=+$("f-en").value,x=t.taxe||{taux:0,plafond:0,additionnelle:0};
     const nuits=st.d-st.a,rm=remise(nuits);
+    let evt="";for(let n=st.a;n<st.d;n++){const pe=perDe(n);if(pe&&pe.prixNuit)evt=pe.nom}
     let brut=0,h=0,tx=0;for(let n=st.a;n<st.d;n++){const p=nightly(n),net=rm?r2(p*(1-rm.pct/100)):p;brut+=p;h+=net;tx+=taxeNuit(net,ad,en,x)}
     h=r2(h);const taxe=r2(tx);
-    return {nuits,brut:r2(brut),h,rm,rmMontant:r2(brut-h),menage:t.menage||0,taxe,ad,total:r2(h+(t.menage||0)+taxe)};
+    return {nuits,evt,brut:r2(brut),h,rm,rmMontant:r2(brut-h),menage:t.menage||0,taxe,ad,total:r2(h+(t.menage||0)+taxe)};
   }
   function paint(){
+    const mn=minN(),hintEl=$("cal-hint");
+    if(!st.tarifs&&!st.busy.length)hintEl.innerHTML="";
+    else if(st.a==null)hintEl.innerHTML=`<b>1.</b> Choisissez votre <b>date d'arrivée</b> <span>· séjour minimum ${mn} nuit${mn>1?"s":""}</span>`;
+    else if(st.d==null){const fd=firstDepart(st.a),pe=perDe(st.a);hintEl.innerHTML=`<b>2.</b> Choisissez votre <b>date de départ</b> <span>${fd?`· à partir du ${frd(diso(fd))}`:""}${pe&&pe.nuitsMin?` · « ${esc(pe.nom)} » : ${pe.nuitsMin} nuits minimum`:""}</span> <button type="button" id="cal-reset">Changer l'arrivée</button>`}
+    else hintEl.innerHTML=`<b class="okh">✓</b> Du <b>${frd(diso(st.a))}</b> au <b>${frd(diso(st.d))}</b> · ${st.d-st.a} nuit${st.d-st.a>1?"s":""} <button type="button" id="cal-reset">Modifier</button>`;
+    const rs=$("cal-reset");if(rs)rs.onclick=()=>{st.a=st.d=null;msg("");paint()};
     $("r-in").textContent=st.a!=null?frd(diso(st.a)):"Choisir";
     $("r-out").textContent=st.d!=null?frd(diso(st.d)):(st.a!=null?"Choisir":"—");
     const q=quote(),t=st.tarifs,go=$("bk-go");
@@ -493,7 +534,7 @@ function wireForm(){
     $("bk-from").innerHTML=pmin>0&&isFinite(pmin)?`à partir de <b>${eur(pmin)}</b> / nuit`:"";
     const hint=[t&&t.remiseSemaine>0?`−${t.remiseSemaine} % dès 7 nuits`:"",t&&t.remiseMois>0?`−${t.remiseMois} % dès 28 nuits`:""].filter(Boolean).join(" · ");
     $("bk-promo").hidden=!hint;$("bk-promo").textContent=hint?"Séjours longs : "+hint:"";
-    $("bk-price").innerHTML=q?`<div><span>${eur(r2(q.brut/q.nuits))} × ${q.nuits} nuit${q.nuits>1?"s":""}</span><span>${eur(q.brut)}</span></div>${q.rm?`<div class="rem"><span>${esc(q.rm.libelle)} (−${q.rm.pct} %)</span><span>−${eur(q.rmMontant)}</span></div>`:""}${q.menage?`<div><span>Ménage</span><span>${eur(q.menage)}</span></div>`:""}${q.taxe?`<div><span>Taxe de séjour (${q.ad} adulte${q.ad>1?"s":""})</span><span>${eur(q.taxe)}</span></div>`:""}<div class="tot"><span>Total</span><span>${eur(q.total)}</span></div>`:"";
+    $("bk-price").innerHTML=q?`<div><span>${eur(r2(q.brut/q.nuits))} × ${q.nuits} nuit${q.nuits>1?"s":""}</span><span>${eur(q.brut)}</span></div>${q.evt?`<div class="evtl"><span>dont tarif « ${esc(q.evt)} »</span><span></span></div>`:""}${q.rm?`<div class="rem"><span>${esc(q.rm.libelle)} (−${q.rm.pct} %)</span><span>−${eur(q.rmMontant)}</span></div>`:""}${q.menage?`<div><span>Ménage</span><span>${eur(q.menage)}</span></div>`:""}${q.taxe?`<div><span>Taxe de séjour (${q.ad} adulte${q.ad>1?"s":""})</span><span>${eur(q.taxe)}</span></div>`:""}<div class="tot"><span>Total</span><span>${eur(q.total)}</span></div>`:"";
     const ready=st.a!=null&&st.d!=null;
     go.disabled=!ready;
     go.textContent=!ready?"Choisissez vos dates":(t&&t.paiement?`Payer ${q?eur(q.total):""} et réserver`:"Envoyer la demande");
@@ -505,23 +546,28 @@ function wireForm(){
     const lead=(new Date(first*DAY).getUTCDay()+6)%7;
     const minM=new Date().getFullYear()*12+new Date().getMonth();
     let h=`<div class="cal-nav"><button type="button" id="c-prev" aria-label="Mois précédent" ${m<=minM?"disabled":""}>‹</button><b>${MOIS[mo]} ${y}</b><button type="button" id="c-next" aria-label="Mois suivant">›</button></div><div class="cal-grid">${["L","M","M","J","V","S","D"].map(x=>`<span class="dh">${x}</span>`).join("")}${"<span></span>".repeat(lead)}`;
-    for(let i=0;i<days;i++){const n=first+i;let cls="",dis;
-      const past=n<todayN||n>maxN();
-      if(st.a!=null&&st.d==null){ // choix du départ
-        if(n<=st.a)dis=past||isBusy(n); // recliquer avant = nouvelle arrivée
-        else dis=past||!freeBetween(st.a,n)||(st.tarifs&&n-st.a<st.tarifs.nuitsMin);
-      }else dis=past||isBusy(n);
-      if(isBusy(n)&&!past)cls+=" busy";
+    const choixDepart=st.a!=null&&st.d==null;
+    for(let i=0;i<days;i++){const n=first+i;let cls="",dis,lab="";
+      const past=n<todayN||n>maxN(),busy=isBusy(n);
+      const okDepart=choixDepart&&n>st.a&&n<=maxN()&&freeBetween(st.a,n)&&n-st.a>=minFor(st.a,n);
+      if(perDe(n)&&!past)cls+=" evt";
+      if(choixDepart&&n>st.a){dis=!okDepart;if(okDepart){cls+=" ok";lab=", départ possible"}}
+      else{dis=!canArrive(n);if(!dis){cls+=" ok";lab=", arrivée possible"}}
+      if(busy&&!past&&!okDepart){cls+=" busy";lab=", déjà réservé"}
+      else if(dis&&!past&&!busy){cls+=" short";lab=choixDepart?", trop court ou indisponible":`, séjour de ${minN()} nuits impossible`}
+      if(past)cls+=" past";
       if(st.a!=null&&(n===st.a||n===st.d))cls+=" sel";
       if(st.a!=null&&st.d!=null&&n>st.a&&n<st.d)cls+=" in";
       if(n===todayN)cls+=" today";
-      h+=`<button type="button" class="d${cls}" data-n="${n}" ${dis?"disabled":""} aria-label="${frd(diso(n))}${isBusy(n)?", indisponible":""}">${i+1}</button>`;
+      h+=`<button type="button" class="d${cls}" data-n="${n}" ${dis&&!(st.a!=null&&n===st.a)?"disabled":""} aria-label="${frd(diso(n))}${lab}">${i+1}</button>`;
     }
-    h+=`</div><div class="cal-key"><span><i></i>Libre</span><span><i class="k-busy"></i>Réservé</span></div>`;
+    const evts=((st.tarifs&&st.tarifs.periodes)||[]).filter(p=>dnum(p.fin)>=first&&dnum(p.debut)<first+days);
+    h+=`</div><div class="cal-key"><span><i class="k-ok"></i>Disponible</span><span><i class="k-busy"></i>Réservé</span><span><i class="k-sel"></i>Votre séjour</span>${evts.length?`<span><i class="k-evt"></i>${evts.map(p=>esc(p.nom)).join(", ")}</span>`:""}</div>`;
     $("cal").innerHTML=h;
     $("c-prev").onclick=()=>{st.month--;drawCal()};
     $("c-next").onclick=()=>{st.month++;drawCal()};
     $("cal").querySelectorAll(".d").forEach(b=>b.onclick=()=>{const n=+b.dataset.n;msg("");
+      if(st.a!=null&&st.d==null&&n===st.a){st.a=null;paint();return} // recliquer = annuler
       if(st.a==null||st.d!=null||n<=st.a){st.a=n;st.d=null}else st.d=n;paint()});
   }
   async function load(){

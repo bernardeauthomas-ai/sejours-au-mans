@@ -299,6 +299,19 @@ collections:
                 required: false
                 hint: "Ex. 25 = −25 % pour 28 nuits ou plus (remplace la remise semaine)."
               - { label: Nombre minimum de nuits, name: nuitsMin, widget: number, value_type: int, min: 1, default: 1 }
+              - label: Périodes spéciales (événements)
+                name: periodesSpeciales
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.nom}} · {{fields.debut}} → {{fields.fin}}"
+                hint: "Ex. 24 Heures du Mans. Pendant ces nuits, le prix et le séjour minimum indiqués remplacent les tarifs habituels (prix week-end compris). Laissez un champ vide pour garder la valeur habituelle."
+                fields:
+                  - { label: "Nom (ex. 24 Heures du Mans)", name: nom, widget: string }
+                  - { label: Première nuit, name: debut, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+                  - { label: "Dernière nuit (la nuit avant le départ)", name: fin, widget: datetime, date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+                  - { label: Prix par nuit pendant l'événement (€), name: prixNuit, widget: number, value_type: float, min: 0, required: false }
+                  - { label: Séjour minimum pendant l'événement (nuits), name: nuitsMin, widget: number, value_type: int, min: 1, required: false }
 
               # Capacité
               - { label: Voyageurs maximum, name: voyageurs, widget: number, value_type: int, min: 1 }

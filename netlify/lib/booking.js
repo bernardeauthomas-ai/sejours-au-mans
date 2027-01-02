@@ -80,7 +80,10 @@ export function quote(slug, arrivee, depart, adultes, enfants = 0, today = new D
   const nuits = d - a;
   if (a < t) throw new Error("La date d'arrivée est passée.");
   if (nuits < 1) throw new Error("La date de départ doit suivre la date d'arrivée.");
-  if (nuits < l.nuitsMin) throw new Error(`Séjour minimum : ${l.nuitsMin} nuits.`);
+  const periodeDe = (n) => (l.periodes || []).find((p) => dayNum(p.debut) <= n && n <= dayNum(p.fin)) || null;
+  let minReq = l.nuitsMin, minNom = "";
+  for (let n = a; n < d; n++) { const p = periodeDe(n); if (p && p.nuitsMin > minReq) { minReq = p.nuitsMin; minNom = p.nom; } }
+  if (nuits < minReq) throw new Error(`Séjour minimum : ${minReq} nuits${minNom ? ` pendant « ${minNom} »` : ""}.`);
   const horizon = new Date(today + "T00:00:00Z");
   horizon.setUTCMonth(horizon.getUTCMonth() + HORIZON_MOIS);
   if (d > Math.floor(horizon.getTime() / DAY)) throw new Error("Ces dates ne sont pas encore ouvertes à la réservation.");
@@ -92,10 +95,12 @@ export function quote(slug, arrivee, depart, adultes, enfants = 0, today = new D
 
   const remise = remisePour(l, nuits, code);
   const r2 = (x) => Math.round(x * 100) / 100;
-  let brut = 0, hebergement = 0, taxeBrute = 0;
+  let brut = 0, hebergement = 0, taxeBrute = 0, evenement = "";
   for (let n = a; n < d; n++) {
     const jour = new Date(n * DAY).getUTCDay(); // 5 = vendredi, 6 = samedi
-    const prix = (jour === 5 || jour === 6) && l.prixWeekend ? l.prixWeekend : l.prixNuit;
+    const per = periodeDe(n);
+    const prix = per && per.prixNuit ? per.prixNuit : (jour === 5 || jour === 6) && l.prixWeekend ? l.prixWeekend : l.prixNuit;
+    if (per) evenement = per.nom;
     const net = remise ? r2(prix * (1 - remise.pct / 100)) : prix; // la taxe de séjour se calcule sur le prix réellement payé
     brut += prix;
     hebergement += net;
@@ -107,7 +112,7 @@ export function quote(slug, arrivee, depart, adultes, enfants = 0, today = new D
   const total = r2(hebergement + menage + taxe);
   return {
     slug, nom: l.nom, arrivee, depart, adultes: ad, enfants: en, voyageurs: ad + en, nuits,
-    hebergementBrut: r2(brut), remise: remise ? { ...remise, montant: r2(brut - hebergement) } : null,
+    evenement, hebergementBrut: r2(brut), remise: remise ? { ...remise, montant: r2(brut - hebergement) } : null,
     hebergement, menage, taxe, total,
   };
 }
@@ -118,7 +123,7 @@ export function publicPricing(slug) {
   return {
     prixNuit: l.prixNuit, prixWeekend: l.prixWeekend, menage: l.menage,
     taxe: TAXE, nuitsMin: l.nuitsMin, voyageursMax: l.voyageursMax,
-    remiseSemaine: l.remiseSemaine, remiseMois: l.remiseMois,
+    remiseSemaine: l.remiseSemaine, remiseMois: l.remiseMois, periodes: l.periodes,
     horizonMois: HORIZON_MOIS, paiement: Boolean(l.prixNuit),
   };
 }

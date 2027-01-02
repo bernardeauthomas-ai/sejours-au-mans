@@ -33,7 +33,7 @@ export default async (req) => {
   const cents = (e) => Math.round(e * 100);
   const line = (name, amount) => ({ quantity: 1, price_data: { currency: "eur", unit_amount: cents(amount), product_data: { name } } });
   const rem = q.remise ? ` · ${q.remise.libelle} −${q.remise.pct} % (${q.hebergementBrut.toFixed(2).replace(".", ",")} € → ${q.hebergement.toFixed(2).replace(".", ",")} €)` : "";
-  const items = [line(`${q.nom} · ${q.nuits} nuit${q.nuits > 1 ? "s" : ""} du ${fr(q.arrivee)} au ${fr(q.depart)}${rem}`, q.hebergement)];
+  const items = [line(`${q.nom} · ${q.nuits} nuit${q.nuits > 1 ? "s" : ""} du ${fr(q.arrivee)} au ${fr(q.depart)}${q.evenement ? ` · tarif « ${q.evenement} »` : ""}${rem}`, q.hebergement)];
   if (q.menage) items.push(line("Frais de ménage", q.menage));
   if (q.taxe) items.push(line(`Taxe de séjour (${q.adultes} adulte${q.adultes > 1 ? "s" : ""})`, q.taxe));
 

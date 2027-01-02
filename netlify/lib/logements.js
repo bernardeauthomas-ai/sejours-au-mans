@@ -19,6 +19,10 @@ export const LOGEMENTS = Object.fromEntries(
       remiseSemaine: Math.min(Math.max(num(l.remiseSemaine) || 0, 0), 90), // % dès 7 nuits
       remiseMois: Math.min(Math.max(num(l.remiseMois) || 0, 0), 90),       // % dès 28 nuits
       icalEnv: l.icalEnv,
+      // Événements (24 Heures du Mans…) : prix par nuit et séjour minimum propres, de la 1re à la dernière nuit incluses.
+      periodes: (l.periodesSpeciales || [])
+        .map((p) => ({ nom: String(p.nom || "Événement"), debut: String(p.debut || "").slice(0, 10), fin: String(p.fin || "").slice(0, 10), prixNuit: num(p.prixNuit), nuitsMin: num(p.nuitsMin) }))
+        .filter((p) => /^\d{4}-\d{2}-\d{2}$/.test(p.debut) && /^\d{4}-\d{2}-\d{2}$/.test(p.fin) && p.fin >= p.debut),
     },
   ])
 );
